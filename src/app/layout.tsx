@@ -12,16 +12,16 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://tsvillain.com"),
   title: "Tekeshwar Singh",
   description:
-    "Senior software engineer shipping production web, mobile, and backend systems: payments infrastructure, AI search, multi-tenant SaaS, offline-first mobile.",
+    "Senior software engineer building production AI systems and the agent tooling that ships them: LLM/RAG, TypeScript, Postgres. Creator of pglens and groundwork.",
   alternates: { canonical: "/" },
   openGraph: {
     title: "Tekeshwar Singh",
     description:
-      "Senior software engineer shipping production web, mobile, and backend systems.",
+      "Production AI systems and agent tooling. Creator of pglens and groundwork.",
     url: "/",
     siteName: "Tekeshwar Singh",
     type: "website",
-    images: ["/headshot.webp"],
+    images: ["/headshot-2026.webp"],
   },
   twitter: {
     card: "summary",

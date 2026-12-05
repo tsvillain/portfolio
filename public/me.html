@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tekeshwar Singh (@tsvillain)</title>
-<meta name="description" content="Engineer shipping AI to prod. Ship or Skip on YouTube, daily AI terms on X, and the First Token newsletter on production AI engineering.">
+<meta name="description" content="Engineer shipping AI to prod. Ship or Skip on YouTube and the First Token newsletter on production AI engineering.">
 <link rel="canonical" href="https://tsvillain.com/me">
-<meta name="theme-color" content="#F3EFE4">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='4' y='4' width='56' height='56' fill='%23FFE600' stroke='%23111' stroke-width='6'/%3E%3Ctext x='32' y='46' font-family='Arial Black,sans-serif' font-size='38' font-weight='900' text-anchor='middle' fill='%23111'%3ET%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#F2EEE3">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%232F5D3A'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='34' font-weight='700' text-anchor='middle' fill='%23F2EEE3'%3ET%3C/text%3E%3C/svg%3E">
 
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://tsvillain.com/me">
@@ -16,7 +16,7 @@
 <meta property="og:image" content="https://tsvillain.com/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Tekeshwar Singh, @tsvillain: Ship or Skip, First Token, daily AI terms">
+<meta property="og:image:alt" content="Tekeshwar Singh, @tsvillain: Ship or Skip, First Token">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@tsvillain">
 <meta name="twitter:creator" content="@tsvillain">
@@ -26,96 +26,97 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=JetBrains+Mono:wght@500;700&family=Permanent+Marker&family=Space+Grotesk:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,500;1,9..144,600&family=Inter:wght@400;500;600&display=swap">
 
 <style>
   :root {
-    --bg: #F3EFE4;
-    --ink: #111;
-    --yellow: #FFE600;
-    --red: #FF3B1F;
-    --head: "Archivo Black", "Arial Black", sans-serif;
-    --body: "Space Grotesk", system-ui, sans-serif;
-    --mono: "JetBrains Mono", ui-monospace, monospace;
+    --bg: #F2EEE3;       /* linen, from the shirt */
+    --card: #FBF9F3;
+    --ink: #17271D;      /* deep frond shadow */
+    --leaf: #2F5D3A;     /* palm green */
+    --sprout: #A8C686;   /* sunlit leaf tip */
+    --muted: #5B6B5E;
+    --line: #D6D1C2;
+    --head: "Fraunces", Georgia, serif;
+    --body: "Inter", system-ui, sans-serif;
   }
   * { box-sizing: border-box; margin: 0; }
   html { color-scheme: light; }
+  html, body { overflow-x: clip; }
   body {
     min-height: 100vh;
-    background-color: var(--bg);
-    background-image:
-      linear-gradient(rgba(0,0,0,.05) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(0,0,0,.05) 1px, transparent 1px);
-    background-size: 40px 40px;
+    background:
+      radial-gradient(60rem 30rem at 50% -10%, rgba(168,198,134,.35), transparent 70%),
+      var(--bg);
     color: var(--ink);
-    font: 400 1rem/1.5 var(--body);
-    overflow-x: hidden;
+    font: 400 1rem/1.55 var(--body);
   }
-  main { max-width: 480px; margin: 0 auto; padding: 40px 16px 32px; }
+  main { max-width: 480px; margin: 0 auto; padding: 48px 18px 32px; }
 
-  header { text-align: center; margin-bottom: 32px; }
+  header { text-align: center; margin-bottom: 36px; }
   .avatar {
-    display: block; width: 120px; height: 120px; margin: 0 auto 20px;
-    border: 4px solid var(--ink); border-radius: 50%;
-    box-shadow: 6px 6px 0 var(--ink); background: var(--yellow);
-    object-fit: cover;
+    display: block; width: 128px; height: 128px; margin: 0 auto 20px;
+    border-radius: 50%; object-fit: cover;
+    border: 4px solid var(--card);
+    box-shadow: 0 0 0 2px var(--leaf), 0 12px 28px -12px rgba(23,39,29,.45);
   }
-  h1 { font: 400 clamp(1.75rem, 8vw, 2.25rem)/1.1 var(--head); letter-spacing: -.01em; }
-  .handle { font: 700 .95rem/1 var(--mono); margin: 10px 0 14px; }
-  .bio { font-size: 1.05rem; max-width: 36ch; margin: 0 auto; }
+  h1 { font: 600 clamp(1.9rem, 8vw, 2.4rem)/1.1 var(--head); letter-spacing: -.02em; text-wrap: balance; }
+  .handle { font: 500 .95rem/1 var(--body); color: var(--leaf); margin: 10px 0 14px; }
+  .bio { font-size: 1.05rem; max-width: 34ch; margin: 0 auto; color: var(--muted); text-wrap: pretty; }
 
-  ul { list-style: none; padding: 0; display: grid; gap: 16px; }
+  ul { list-style: none; padding: 0; display: grid; gap: 12px; }
   section { margin-top: 32px; }
   h2 {
-    font: 700 .8rem/1 var(--mono); text-transform: uppercase; letter-spacing: .15em;
-    margin-bottom: 14px;
+    font: 600 .8rem/1 var(--body); color: var(--muted);
+    letter-spacing: .04em; margin: 0 0 12px 4px;
   }
 
   .btn {
-    display: flex; align-items: center; gap: 12px;
+    display: flex; align-items: center; gap: 14px;
     width: 100%; min-height: 56px; padding: 14px 18px;
-    background: #fff; color: var(--ink);
-    border: 4px solid var(--ink); border-radius: 0;
-    box-shadow: 6px 6px 0 var(--ink);
-    font: 400 1.05rem/1.25 var(--head); text-decoration: none;
+    background: var(--card); color: var(--ink);
+    border: 1px solid var(--line); border-radius: 16px;
+    font: 500 1rem/1.3 var(--body); text-decoration: none;
   }
-  .btn:hover, .btn:active { box-shadow: 2px 2px 0 var(--ink); transform: translate(4px, 4px); }
-  .btn:focus-visible { outline: 4px solid var(--red); outline-offset: 4px; }
-  .btn .i { flex: none; width: 1.5em; text-align: center; }
+  .btn:hover { border-color: var(--leaf); background: #fff; }
+  .btn:active { background: #EEF3E6; }
+  .btn:focus-visible { outline: 3px solid var(--leaf); outline-offset: 3px; }
+  .btn .i {
+    flex: none; display: grid; place-items: center;
+    width: 2rem; height: 2rem; border-radius: 50%;
+    background: #E7EEDD; color: var(--leaf); font-size: .9rem;
+  }
 
-  .featured { background: var(--yellow); font-size: 1.2rem; padding: 20px 18px; min-height: 80px; }
-  .perk { font: 500 .85rem/1.4 var(--mono); margin-top: 14px; padding-left: 4px; }
-  .note {
-    font: 400 1.1rem/1 "Permanent Marker", cursive;
-    transform: rotate(-3deg); margin: 0 0 12px 6px;
-    text-decoration: underline wavy var(--red) 2px; text-underline-offset: 6px;
+  .featured {
+    background: var(--leaf); color: var(--card); border-color: var(--leaf);
+    font: 600 1.15rem/1.3 var(--head); padding: 20px 18px; min-height: 80px;
   }
+  .featured .i { background: rgba(255,255,255,.14); color: var(--card); }
+  .featured:hover { background: #274F31; border-color: #274F31; }
+  .featured:active { background: var(--ink); }
+  .perk { font-size: .88rem; color: var(--muted); margin-top: 12px; padding-left: 4px; }
+  .note { font: italic 500 1.05rem/1 var(--head); color: var(--leaf); margin: 0 0 12px 4px; }
 
   footer {
     display: flex; align-items: center; justify-content: space-between; gap: 16px;
-    margin-top: 48px; padding-top: 20px; border-top: 4px solid var(--ink);
+    margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--line);
   }
-  footer small { font: 500 .8rem/1 var(--mono); }
+  footer small { font-size: .8rem; color: var(--muted); }
   .sticker {
-    font: 400 .95rem/1 var(--head); background: var(--red); color: var(--ink);
-    border: 4px solid var(--ink); box-shadow: 4px 4px 0 var(--ink);
-    padding: 10px 12px; transform: rotate(-6deg); white-space: nowrap;
+    font: italic 600 .9rem/1 var(--head); color: var(--leaf);
+    background: #E7EEDD; border-radius: 999px; padding: 8px 14px; white-space: nowrap;
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    .btn { transition: transform .08s ease-out, box-shadow .08s ease-out; }
-  }
-  /* reduced motion: no movement, just a colour cue */
-  @media (prefers-reduced-motion: reduce) {
-    .btn:hover, .btn:active { transform: none; box-shadow: 6px 6px 0 var(--ink); background: var(--yellow); }
-    .featured:hover, .featured:active { background: #fff; }
+    .btn { transition: background-color .15s ease-out, border-color .15s ease-out, transform .15s ease-out; }
+    .btn:hover { transform: translateY(-1px); }
   }
 </style>
 </head>
 <body>
 <main>
   <header>
-    <img class="avatar" src="/me-avatar.jpg" alt="Tekeshwar Singh" width="120" height="120" fetchpriority="high" decoding="async">
+    <img class="avatar" src="/me-avatar.jpg" alt="Tekeshwar Singh" width="128" height="128" fetchpriority="high" decoding="async">
     <h1>Tekeshwar Singh</h1>
     <p class="handle">@tsvillain</p>
     <p class="bio">Engineer shipping AI to prod. I judge trending AI repos so you don't have to.</p>
@@ -123,7 +124,7 @@
 
   <p class="note">start here</p>
   <a class="btn featured" href="https://firsttoken.dev" target="_blank" rel="noopener">
-    <span class="i" aria-hidden="true">📬</span>
+    <span class="i" aria-hidden="true">&#9993;&#xFE0E;</span>
     <span>First Token — production AI engineering newsletter</span>
   </a>
   <p class="perk">Free: 25-page Production RAG Eval Cheatsheet when you subscribe</p>
@@ -139,7 +140,7 @@
   <section aria-labelledby="follow">
     <h2 id="follow">Follow</h2>
     <ul>
-      <li><a class="btn" href="https://x.com/tsvillain" target="_blank" rel="noopener"><span class="i" aria-hidden="true">𝕏</span><span>X / Twitter — daily AI terms</span></a></li>
+      <li><a class="btn" href="https://x.com/tsvillain" target="_blank" rel="noopener"><span class="i" aria-hidden="true">𝕏</span><span>X / Twitter</span></a></li>
       <li><a class="btn" href="https://www.linkedin.com/in/tsvillain/" target="_blank" rel="noopener"><span class="i" aria-hidden="true">in</span><span>LinkedIn</span></a></li>
       <li><a class="btn" href="https://github.com/tsvillain" target="_blank" rel="noopener"><span class="i" aria-hidden="true">&lt;/&gt;</span><span>GitHub</span></a></li>
     </ul>
@@ -154,7 +155,7 @@
 
   <footer>
     <small>© 2026 Tekeshwar Singh</small>
-    <span class="sticker">SHIP OR SKIP?</span>
+    <span class="sticker">Ship or skip?</span>
   </footer>
 </main>
 </body>

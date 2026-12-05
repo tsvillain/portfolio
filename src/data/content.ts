@@ -1,9 +1,9 @@
 export const personalInfo = {
   name: "Tekeshwar Singh",
   role: "Senior Software Engineer",
-  headshot: "/headshot.webp",
-  tagline: "senior software engineer, india, UTC+5:30",
-  location: "India",
+  headshot: "/headshot-2026.webp",
+  tagline: "production AI systems & agent tooling, bengaluru, UTC+5:30",
+  location: "Bengaluru, India",
   timezone: "IST (UTC+5:30)",
   email: "tekeshwarsingh2000@gmail.com",
   social: {
@@ -22,8 +22,12 @@ export const experiences = [
     period: "2026 – now",
     url: "https://www.xfarm.ag/en",
     description:
-      "Mobile team on a farm management platform serving 600,000+ farms across 14M+ hectares. Cross-platform Flutter apps for field management, machinery tracking, and sensor integration.",
-    achievements: [],
+      "Connect & Machinery tribe on a farm management platform serving 600,000+ farms. Getting telemetry off tractors and in-cab devices reliably and turning it into something useful in the field.",
+    achievements: [
+      "Own the Connect module and GNSS dongle / in-cab device integrations for OEM partners including CNH and SDF, from diagnosis to tested fix.",
+      "Cut machinery report payload sizes for high-frequency telemetry; evaluating long-term payload formats for scale.",
+      "Work on the automatch pipeline that links machine activity to field operations.",
+    ],
   },
   {
     company: "Breakthrough",
@@ -35,12 +39,14 @@ export const experiences = [
     achievements: [
       "AI semantic search: Firestore-triggered indexing, BigQuery dedup, Gemini-reranked vector search serving the apps in real time.",
       "Multi-tenant Stripe billing backend on AWS ECS with webhooks offloaded to Lambda via SQS FIFO; subscriptions, lifetime purchases, and gifting across Connected Accounts.",
+      "AI Smart Search on EC2: ElevenLabs transcription, Vertex AI embeddings, per-partner system instructions from a multi-step Gemini pipeline.",
       "Next.js Stripe web paywall serving 60+ partner brands from one codebase (Stripe Elements, Apple Pay, Google Pay, RevenueCat).",
+      "Internal tooling (Firebase automation CLI, bulk media uploader) that turned hours of partner onboarding into single commands.",
     ],
   },
   {
     company: "PixelApps",
-    role: "Senior Flutter Developer",
+    role: "Flutter Developer → Platform Engineer",
     period: "2021 – 2023",
     url: "https://pixelapps.io/",
     description:
@@ -65,20 +71,32 @@ export const projects = [
   {
     title: "pglens",
     description:
-      "A simple, powerful PostgreSQL viewer: cross-platform daemon with schema visualization, multiple tabs, and Spotlight-style navigation.",
+      "Read-only Postgres access for coding agents over MCP, with writes you approve. Plus a local, no-code PostgreSQL workstation: filters, inline edits, schema diff, EXPLAIN viewer, index assistant.",
     link: "https://www.pglens.org/",
+  },
+  {
+    title: "groundwork",
+    description:
+      "An Agent Skill that interviews you and writes the planning docs every AI coding agent follows, then keeps them current. Works with Claude Code, Codex, and Cursor.",
+    link: "https://github.com/tsvillain/groundwork",
+  },
+  {
+    title: "Dryplate",
+    description:
+      "Free image tools that never upload your files: HEIC to JPG, compress, resize, strip metadata, all in the browser.",
+    link: "https://dryplate.dev/",
+  },
+  {
+    title: "NerdStats",
+    description:
+      "macOS menu bar system monitor: CPU, GPU, RAM, disk, network, battery, and temperatures in real time.",
+    link: "https://github.com/tsvillain/nerdstats",
   },
   {
     title: "Wallbay",
     description:
       "Flutter wallpaper app with 114+ stars on GitHub and a Play Store release.",
     link: "https://github.com/tsvillain/Wallbay",
-  },
-  {
-    title: "MinifyURL",
-    description:
-      "URL shortener API with custom farmhash-based hashing, expiration, and visit tracking.",
-    link: "https://github.com/tsvillain/minifyurl",
   },
 ];
 

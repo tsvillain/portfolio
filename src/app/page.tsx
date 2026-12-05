@@ -38,7 +38,7 @@ export default function Home() {
           width={112}
           height={112}
           priority
-          className="w-28 h-28 border border-ink grayscale contrast-125"
+          className="w-28 h-28 border border-ink"
         />
         <div>
           <h1 className="font-mono text-3xl font-bold tracking-tight">
@@ -61,27 +61,31 @@ export default function Home() {
       {/* bio */}
       <section className="mt-12 space-y-4">
         <p>
-          I&apos;m a senior software engineer with 5+ years shipping full-stack
-          products: payments infrastructure, AI search pipelines, multi-tenant
-          SaaS, and offline-first mobile apps. I like systems that survive
-          contact with production.
+          I build production AI systems and the agent tooling that ships them:
+          RAG pipelines, LLM search, and the payments and backend
+          infrastructure underneath. 5+ years across TypeScript, Postgres,
+          and Flutter. I like systems that survive contact with production.
         </p>
         <p>
           Currently at <A href="https://www.xfarm.ag/en">xFarm Technologies</A>,
-          building Flutter apps for a farm management platform serving 600,000+
-          farms across 14M+ hectares. Before that I owned the backend platform
-          at <A href="https://breakthroughapps.io/">Breakthrough</A>, where I
-          built Stripe billing on AWS ECS, AI semantic search on Vertex AI, and
-          a Next.js paywall serving 60+ brands from one codebase. Earlier:{" "}
+          on the Connect &amp; Machinery team, getting telemetry off tractors
+          and in-cab devices and into a platform serving 600,000+ farms.
+          Before that I owned the backend platform at{" "}
+          <A href="https://breakthroughapps.io/">Breakthrough</A>: Stripe
+          billing on AWS ECS, Gemini-reranked semantic search, and a Next.js
+          paywall serving 60+ brands from one codebase. Earlier:{" "}
           <A href="https://pixelapps.io/">PixelApps</A> and{" "}
           <A href="https://www.lingopanda.app/">Pingolearn</A>.
         </p>
         <p>
-          On the side I ship open source, most recently{" "}
-          <A href="https://www.pglens.org/">pglens</A>, a PostgreSQL viewer, and{" "}
-          <A href="https://github.com/tsvillain/Wallbay">Wallbay</A>, a Flutter
-          wallpaper app with 114+ GitHub stars. I have strong opinions about
-          webhook idempotency and will share them unprompted.
+          On the side I run several projects at once with AI coding agents:{" "}
+          <A href="https://www.pglens.org/">pglens</A>, a Postgres workstation
+          that gives agents safe read-only access over MCP;{" "}
+          <A href="https://github.com/tsvillain/groundwork">groundwork</A>, the
+          Agent Skill that keeps those agents on plan; and{" "}
+          <A href="https://dryplate.dev/">Dryplate</A>, image tools that never
+          upload your files. I have strong opinions about webhook idempotency
+          and will share them unprompted.
         </p>
       </section>
 
