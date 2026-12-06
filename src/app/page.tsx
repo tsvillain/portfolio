@@ -6,6 +6,7 @@ import {
   projects,
   education,
   testimonials,
+  games,
 } from "../data/content";
 
 const { social, email } = personalInfo;
@@ -163,6 +164,37 @@ export default function Home() {
             </p>
           </blockquote>
         ))}
+      </section>
+
+      {/* games */}
+      <h2
+        id="games"
+        className="font-mono text-base font-semibold lowercase mt-14 mb-5"
+      >
+        games
+      </h2>
+      <section className="space-y-5">
+        <p className="text-muted">
+          Games I have played or am currently playing.
+        </p>
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
+          {games.map((g) => (
+            <figure key={g.title} className="group">
+              <div className="relative aspect-[2/3] w-full border border-ink bg-rule/30 overflow-hidden">
+                <Image
+                  src={g.image}
+                  alt={g.title}
+                  fill
+                  sizes="(max-width: 640px) 45vw, 150px"
+                  className="object-cover"
+                />
+              </div>
+              <figcaption className="font-mono text-xs mt-1.5 leading-snug">
+                {g.title}
+              </figcaption>
+            </figure>
+          ))}
+        </div>
       </section>
 
       {/* footer */}

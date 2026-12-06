@@ -115,3 +115,18 @@ export const testimonials = [
     role: "Co-Founder, Lingopanda (formerly PingoLearn)",
   },
 ];
+
+export const games = [
+  { title: "Alan Wake 2", image: "/games/alan-wake-2.jpg" },
+  { title: "Far Cry Series", image: "/games/far-cry.jpg" },
+  { title: "GTA V", image: "/games/gta-5.jpg" },
+  { title: "Forza Horizon 5", image: "/games/forza-horizon-5.jpg" },
+  { title: "The Last of Us Series", image: "/games/the-last-of-us.jpg" },
+  { title: "Red Dead Redemption 2", image: "/games/red-dead-redemption-2.jpg" },
+  { title: "Cyberpunk 2077", image: "/games/cyberpunk-2077.jpg" },
+  { title: "Valorant", image: "/games/valorant.jpg" },
+  { title: "PUBG: Battlegrounds", image: "/games/pubg.jpg" },
+  { title: "Rocket League", image: "/games/rocket-league.jpg" },
+  { title: "Fortnite", image: "/games/fortnite.jpg" },
+  { title: "Counter-Strike 2", image: "/games/counter-strike-2.jpg" },
+];
