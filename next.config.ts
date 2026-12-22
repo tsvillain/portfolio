@@ -5,14 +5,15 @@ const nextConfig: NextConfig = {
     return [{ source: "/me", destination: "/me.html" }];
   },
   async redirects() {
+    const to = (destination: string) => (source: string) => ({
+      source,
+      destination,
+      permanent: true,
+    });
     return [
-      "/work",
-      "/portfolio",
-      "/articles",
-      "/recommendations",
-      "/contact",
-      "/games",
-    ].map((source) => ({ source, destination: "/", permanent: true }));
+      ...["/work", "/portfolio", "/recommendations"].map(to("/resume")),
+      ...["/articles", "/contact", "/games"].map(to("/")),
+    ];
   },
 };
 

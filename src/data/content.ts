@@ -2,8 +2,8 @@ export const personalInfo = {
   name: "Tekeshwar Singh",
   role: "Senior Software Engineer",
   headshot: "/headshot-2026.webp",
-  tagline: "production AI systems & agent tooling, bengaluru, UTC+5:30",
-  location: "Bengaluru, India",
+  tagline: "production AI systems & agent tooling, UTC+5:30",
+  location: "India",
   timezone: "IST (UTC+5:30)",
   email: "tekeshwarsingh2000@gmail.com",
   social: {
@@ -129,4 +129,118 @@ export const games = [
   { title: "Rocket League", image: "/games/rocket-league.jpg" },
   { title: "Fortnite", image: "/games/fortnite.jpg" },
   { title: "Counter-Strike 2", image: "/games/counter-strike-2.jpg" },
+];
+
+// codenames follow old Android: sweets, in alphabetical order
+export const changelog = [
+  {
+    version: "5.0",
+    codename: "Ladoo",
+    when: "2026, current",
+    summary:
+      "Runs on tractors. I get data off farm machinery at xFarm, over GPS and Bluetooth.",
+    changes: [
+      ["Added", "Satellites. I was not expecting my Monday to start with satellites."],
+      ["Added", "A new YouTube channel, where I test AI repos and say if they\u2019re worth using."],
+      ["Missing", "Italian and Portuguese language packs, which my team would appreciate."],
+    ],
+  },
+  {
+    version: "4.0",
+    codename: "Kulfi",
+    when: "2023 to 2026",
+    summary:
+      "Hired by a US startup to write Flutter. Every problem turned out to live one layer lower, so I kept going down.",
+    changes: [
+      ["Added", "Payments, a media pipeline and AI search."],
+      ["Fixed", "The audio streaming bill, down more than 90%. I never touched the audio player."],
+      ["Removed", "Manual revenue reports. They asked me to automate them. I made them unnecessary."],
+    ],
+  },
+  {
+    version: "3.0",
+    codename: "Jalebi",
+    when: "2021 to 2023",
+    summary: "Flutter years. First jobs, first users, first production bugs.",
+    changes: [
+      ["Added", "A grammar checker for a language app, built on OpenAI\u2019s models."],
+      ["Fixed", "60% of our production bug reports, by agreeing on one way to structure an app."],
+    ],
+  },
+  {
+    version: "2.0",
+    codename: "Gulab Jamun",
+    when: "2019 to 2022",
+    summary: "A computer science degree.",
+    changes: [["Known issue", "Overlaps with 3.0. I started working before I finished."]],
+  },
+  {
+    version: "1.0",
+    codename: "Barfi",
+    when: "Until 2018",
+    summary:
+      "I ran a YouTube channel about custom OSes for phones, and tech in general. More than 10,000 people subscribed.",
+    changes: [["Removed", "The channel. I closed it in 2018."]],
+  },
+];
+
+export const apps = [
+  {
+    name: "pglens",
+    href: "https://www.pglens.org/",
+    what: "A Postgres viewer, because I got tired of pgAdmin. Coding agents can use it too.",
+    permission: "Read everything. Change nothing until you click approve.",
+  },
+  {
+    name: "groundwork",
+    href: "https://github.com/tsvillain/groundwork",
+    what: "Makes a coding agent plan before it codes, so no session starts with \u201cwhere was I?\u201d",
+    permission: "Ask you questions. Reject \u201cclean and modern\u201d as an answer.",
+  },
+  {
+    name: "Dryplate",
+    href: "https://dryplate.dev/",
+    what: "Free image tools that run in your browser.",
+    permission: "None. Your files never leave your device.",
+  },
+  {
+    name: "Transform",
+    href: "https://transform.tsvillain.com",
+    what: "Remembers what you lifted last week and plans the next one.",
+    permission: "Judge your sets every Sunday.",
+  },
+];
+
+export const issues = [
+  {
+    title: "Built a gaming PC in 2022 instead of buying a PS5",
+    detail:
+      "GTA 6 came out and I went back to GTA 5. The PC now runs AI models for my laptop, so it did get a job.",
+    status: "Regretted",
+  },
+  {
+    title: "Does not understand why people run",
+    detail: "Lifting is fine. Running has been reviewed and remains unclear.",
+    status: "Won\u2019t fix",
+  },
+  {
+    title: "Refuses to talk to the computer",
+    detail:
+      "In August I said I didn\u2019t buy a mechanical keyboard just to speak to code. By December I had set up my home lab by talking to it.",
+    status: "Fixed",
+  },
+  {
+    title: "Brings up webhook idempotency without being asked",
+    detail: "Every payment system I build makes this worse.",
+    status: "Working as intended",
+  },
+];
+
+export const opinions = [
+  "A cat is not a furry toy.",
+  "Never give your AI agent the production database password.",
+  "If a process hurts, see if you can delete it before you automate it.",
+  "Let the model choose from a menu. Never let it write the menu.",
+  "You don\u2019t pay for tokens. You pay for finished work.",
+  "Quality of sleep beats amount of sleep.",
 ];

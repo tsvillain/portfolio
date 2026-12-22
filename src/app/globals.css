@@ -6,28 +6,29 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
+  --font-sans: var(--font-roboto), system-ui, -apple-system, sans-serif;
   --font-mono: var(--font-jbmono), ui-monospace, SFMono-Regular, Menlo,
     monospace;
   --font-display: var(--font-mono);
 }
 
 @theme {
-  --color-paper: #ece9e0;
-  --color-ink: #1a1a1a;
-  --color-muted: #625e54;
-  --color-rule: #c7c3b8;
+  --color-paper: #e8ecee;
+  --color-ink: #14191c;
+  --color-muted: #526069;
+  --color-rule: #c0c9ce;
+  --color-holo: #33b5e5;
 }
 
 /* cursor glyphs: data URIs can't read var(), so the ink/paper hexes live here
    beside the colour tokens they mirror */
 :root {
   --cursor-arrow:
-    url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='26' viewBox='0 0 20 22'><path d='M3 1 L3 19 L7.5 15 L10.5 21 L13 20 L10 14 L16 14 Z' fill='%231a1a1a' stroke='%23ece9e0' stroke-width='1.2' stroke-linejoin='round'/></svg>")
+    url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='26' viewBox='0 0 20 22'><path d='M3 1 L3 19 L7.5 15 L10.5 21 L13 20 L10 14 L16 14 Z' fill='%2314191c' stroke='%23e8ecee' stroke-width='1.2' stroke-linejoin='round'/></svg>")
       4 1,
     auto;
   --cursor-link:
-    url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='20' viewBox='0 0 12 16'><rect x='1' y='1' width='10' height='14' fill='%231a1a1a' stroke='%23ece9e0' stroke-width='1.2'/></svg>")
+    url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='20' viewBox='0 0 12 16'><rect x='1' y='1' width='10' height='14' fill='%2314191c' stroke='%23e8ecee' stroke-width='1.2'/></svg>")
       8 9,
     pointer;
 }
@@ -190,4 +191,104 @@
       filter: invert(0);
     }
   }
+}
+
+/* home: a phone in recovery mode */
+.rom h1,
+.rom h2 {
+  font-stretch: 75%;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+}
+.rom h2::before {
+  content: none;
+}
+.rom section {
+  scroll-margin-top: 2rem;
+}
+.phone {
+  position: relative;
+  width: min(100%, 20rem);
+  background: #23292d;
+  border-radius: 2.4rem;
+  padding: 3rem 0.8rem 3.4rem;
+}
+.phone::before {
+  /* earpiece */
+  content: "";
+  position: absolute;
+  top: 1.4rem;
+  left: 50%;
+  translate: -50%;
+  width: 3.5rem;
+  height: 0.3rem;
+  border-radius: 1rem;
+  background: #0b0e10;
+}
+.screen {
+  background: #000;
+  color: var(--color-holo);
+  height: 27rem;
+  padding: 1rem 0;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  overflow-y: auto;
+}
+.screen > p,
+.screen li > p {
+  padding-inline: 0.9rem;
+}
+.screen a,
+.screen button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 0.55rem 0.9rem;
+  text-decoration: none;
+  cursor: var(--cursor-link);
+}
+.screen a:hover,
+.screen button:hover,
+.screen [data-selected="true"] {
+  background: var(--color-holo);
+  color: #000;
+}
+.screen :focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: -2px;
+}
+/* side keys: thin bar, generous hit area */
+.key {
+  position: absolute;
+  right: -1.35rem;
+  width: 1.75rem;
+  cursor: var(--cursor-link);
+}
+.key::before {
+  content: "";
+  position: absolute;
+  inset: 2px auto 2px 0.4rem;
+  width: 0.4rem;
+  background: #3b454b;
+  border-radius: 0 0.25rem 0.25rem 0;
+}
+.key:hover::before {
+  background: var(--color-holo);
+}
+.key:active::before {
+  width: 0.2rem;
+}
+/* she lies on the top edge: 68.5% of the image is above it, paws and tail
+   hang below */
+.peanut {
+  position: absolute;
+  top: calc(13rem * -0.685);
+  right: 1.75rem;
+  z-index: 1;
+  cursor: var(--cursor-link);
+}
+.peanut img {
+  width: auto;
+  height: 13rem;
 }

@@ -2,211 +2,154 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   personalInfo,
-  experiences,
-  projects,
-  education,
-  testimonials,
+  changelog,
+  apps,
+  issues,
+  opinions,
   games,
 } from "../data/content";
+import { getAllPosts } from "../data/posts";
+import Phone from "./phone";
 
 const { social, email } = personalInfo;
 
-const socialLinks = [
-  { label: "github", href: social.github },
-  { label: "linkedin", href: social.linkedin },
-  { label: "x", href: social.twitter },
-  { label: "medium", href: social.medium },
-  { label: "newsletter", href: social.newsletter },
-  { label: "email", href: `mailto:${email}` },
-];
-
-function A({ href, children }: { href: string; children: React.ReactNode }) {
-  return (
-    <a href={href} target="_blank" rel="noopener noreferrer">
-      {children}
-    </a>
-  );
-}
-
 export default function Home() {
+  const posts = getAllPosts().slice(0, 3);
+
   return (
-    <div className="max-w-[68ch] mx-auto px-5 py-16">
-      {/* header */}
-      <header className="flex flex-col sm:flex-row sm:items-center gap-6">
-        <Image
-          src={personalInfo.headshot}
-          alt={personalInfo.name}
-          width={112}
-          height={112}
-          priority
-          className="w-28 h-28 border border-ink"
-        />
-        <div>
-          <h1 className="font-mono text-3xl font-bold tracking-tight">
-            {personalInfo.name}
+    <main className="rom max-w-[68rem] mx-auto px-6 pt-12 pb-16 grid gap-x-20 gap-y-16 md:grid-cols-[20rem_minmax(0,1fr)]">
+      <div className="md:sticky md:top-4 h-fit pt-28 md:pt-32 pr-4 md:pr-0">
+        <Phone />
+      </div>
+
+      <div className="space-y-24">
+        <section id="about" className="md:pt-16">
+          <h1 className="text-[clamp(2.5rem,6vw,4.25rem)] leading-[0.98]">
+            I used to put custom OSes on phones. Now I work on tractors.
           </h1>
-          <p className="font-mono text-sm text-muted mt-1">
-            {personalInfo.tagline}
-          </p>
-          <p className="font-mono text-[13px] text-muted mt-3 flex flex-wrap gap-x-4 gap-y-1">
-            <Link href="/blog">blog</Link>
-            {socialLinks.map((s) => (
-              <A key={s.label} href={s.href}>
-                {s.label}
-              </A>
-            ))}
-          </p>
-        </div>
-      </header>
-
-      {/* bio */}
-      <section className="mt-12 space-y-4">
-        <p>
-          I build production AI systems and the agent tooling that ships them:
-          RAG pipelines, LLM search, and the payments and backend
-          infrastructure underneath. 5+ years across TypeScript, Postgres,
-          and Flutter. I like systems that survive contact with production.
-        </p>
-        <p>
-          Currently at <A href="https://www.xfarm.ag/en">xFarm Technologies</A>,
-          on the Connect &amp; Machinery team, getting telemetry off tractors
-          and in-cab devices and into a platform serving 600,000+ farms.
-          Before that I owned the backend platform at{" "}
-          <A href="https://breakthroughapps.io/">Breakthrough</A>: Stripe
-          billing on AWS ECS, Gemini-reranked semantic search, and a Next.js
-          paywall serving 60+ brands from one codebase. Earlier:{" "}
-          <A href="https://pixelapps.io/">PixelApps</A> and{" "}
-          <A href="https://www.lingopanda.app/">Pingolearn</A>.
-        </p>
-        <p>
-          On the side I run several projects at once with AI coding agents:{" "}
-          <A href="https://www.pglens.org/">pglens</A>, a Postgres workstation
-          that gives agents safe read-only access over MCP;{" "}
-          <A href="https://github.com/tsvillain/groundwork">groundwork</A>, the
-          Agent Skill that keeps those agents on plan; and{" "}
-          <A href="https://dryplate.dev/">Dryplate</A>, image tools that never
-          upload your files. I have strong opinions about webhook idempotency
-          and will share them unprompted.
-        </p>
-      </section>
-
-      {/* work */}
-      <h2 className="font-mono text-base font-semibold lowercase mt-14 mb-5">
-        work
-      </h2>
-      <section className="space-y-8">
-        {experiences.map((exp) => (
-          <div key={exp.company}>
-            <p className="font-mono text-xs text-muted tabular-nums">
-              {exp.period}
+          <div className="mt-8 flex flex-col sm:flex-row md:flex-col lg:flex-row gap-6">
+            <Image
+              src={personalInfo.headshot}
+              alt="Tekeshwar Singh, in glasses and a striped shirt, in front of palm leaves"
+              width={128}
+              height={128}
+              priority
+              className="w-32 h-32 shrink-0"
+            />
+            <p className="max-w-[52ch]">
+              I&rsquo;m Tekeshwar, Tam for short. I like knowing what&rsquo;s
+              one layer below the thing I&rsquo;m looking at, and changing it.
+              That started with phones and hasn&rsquo;t stopped. When I&rsquo;m
+              not doing that, I&rsquo;m at the gym, in GTA 5, or being ignored
+              by my cat Peanut.
             </p>
-            <p className="mt-1">
-              <A href={exp.url}>{exp.company}</A>
-              <span className="text-muted">, {exp.role}</span>
-            </p>
-            <p className="mt-1">{exp.description}</p>
-            {exp.achievements.length > 0 && (
-              <ul className="mt-2 space-y-1 list-disc pl-5 marker:text-muted">
-                {exp.achievements.map((a) => (
-                  <li key={a}>{a}</li>
-                ))}
-              </ul>
-            )}
           </div>
-        ))}
-      </section>
-
-      {/* projects */}
-      <h2 className="font-mono text-base font-semibold lowercase mt-14 mb-5">
-        projects
-      </h2>
-      <section className="space-y-4">
-        <p className="text-muted">
-          Work projects live in the entries above; these are the ones where I
-          also own the repo.
-        </p>
-        {projects.map((p) => (
-          <p key={p.title}>
-            <A href={p.link}>{p.title}</A>: {p.description}
+          <p className="mt-6 flex flex-wrap gap-x-5 gap-y-1">
+            <a href={`mailto:${email}`}>Email</a>
+            <a href={social.github}>GitHub</a>
+            <a href={social.twitter}>X</a>
+            <a href="https://www.youtube.com/@tsvillain">YouTube</a>
+            <a href={social.linkedin}>LinkedIn</a>
+            <Link href="/blog">Blog</Link>
+            <Link href="/resume">Resume</Link>
           </p>
-        ))}
-      </section>
+        </section>
 
-      {/* writing */}
-      <h2 className="font-mono text-base font-semibold lowercase mt-14 mb-5">
-        writing
-      </h2>
-      <section className="space-y-4">
-        <p>
-          <Link href="/blog">Blog</Link>: notes on backend, payments, AI, and
-          things I broke in production.
-        </p>
-        <p>
-          <A href={social.newsletter}>First Token</A>: my newsletter on AI and
-          engineering, one useful idea at a time.
-        </p>
-        <p>
-          <A href={social.medium}>Medium</A>: longer-form posts on Flutter,
-          backend architecture, and things I broke in production.
-        </p>
-      </section>
+        <section id="changelog">
+          <h2 className="text-4xl">Changelog</h2>
+          <ol className="mt-8 space-y-12">
+            {changelog.map((v) => (
+              <li key={v.version}>
+                <h3 className="text-2xl font-semibold">
+                  {v.version} {v.codename}
+                </h3>
+                <p className="text-muted">{v.when}</p>
+                <p className="mt-3 max-w-[58ch]">{v.summary}</p>
+                <ul className="mt-3 space-y-2 max-w-[58ch]">
+                  {v.changes.map(([kind, text]) => (
+                    <li key={text}>
+                      <strong>{kind}:</strong> {text}
+                    </li>
+                  ))}
+                </ul>
+              </li>
+            ))}
+          </ol>
+        </section>
 
-      {/* testimonials */}
-      <h2 className="font-mono text-base font-semibold lowercase mt-14 mb-5">
-        nice things people said
-      </h2>
-      <section className="space-y-5">
-        {testimonials.map((t) => (
-          <blockquote key={t.author} className="border-l-2 border-rule pl-4">
-            <p>&ldquo;{t.text}&rdquo;</p>
-            <p className="font-mono text-xs text-muted mt-1">
-              {t.author}, {t.role}
-            </p>
-          </blockquote>
-        ))}
-      </section>
+        <section id="apps">
+          <h2 className="text-4xl">Installed apps</h2>
+          <p className="mt-3">All built by me.</p>
+          <dl className="mt-8 space-y-8">
+            {apps.map((a) => (
+              <div key={a.name}>
+                <dt className="text-xl font-semibold">
+                  <a href={a.href}>{a.name}</a>
+                </dt>
+                <dd className="mt-1 max-w-[58ch]">{a.what}</dd>
+                <dd className="text-muted max-w-[58ch]">
+                  Permissions: {a.permission}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </section>
 
-      {/* games */}
-      <h2
-        id="games"
-        className="font-mono text-base font-semibold lowercase mt-14 mb-5"
-      >
-        games
-      </h2>
-      <section className="space-y-5">
-        <p className="text-muted">
-          Games I have played or am currently playing.
-        </p>
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
-          {games.map((g) => (
-            <figure key={g.title} className="group">
-              <div className="relative aspect-[2/3] w-full border border-ink bg-rule/30 overflow-hidden">
+        <section id="issues">
+          <h2 className="text-4xl">Known issues</h2>
+          <ul className="mt-8 space-y-8">
+            {issues.map((i) => (
+              <li key={i.title} className="max-w-[58ch]">
+                <h3 className="text-xl font-semibold leading-snug">{i.title}</h3>
+                <p className="mt-1">{i.detail}</p>
+                <p className="text-muted">Status: {i.status}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section id="opinions">
+          <h2 className="text-4xl">Opinions, read-only</h2>
+          <ul className="mt-8 space-y-4 text-xl leading-snug max-w-[46ch]">
+            {opinions.map((o) => (
+              <li key={o}>{o}</li>
+            ))}
+          </ul>
+          <p className="mt-8">I defend some of these at length:</p>
+          <ul className="mt-2 space-y-2">
+            {posts.map((p) => (
+              <li key={p.slug}>
+                <Link href={`/blog/${p.slug}`}>{p.title}</Link>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-4">
+            More on <a href={social.medium}>Medium</a> and in{" "}
+            <a href={social.newsletter}>First Token</a>, my newsletter.
+          </p>
+        </section>
+
+        <section id="storage">
+          <h2 className="text-4xl">What&rsquo;s using storage</h2>
+          <ul className="mt-8 grid grid-cols-4 lg:grid-cols-6 gap-2">
+            {games.map((g) => (
+              <li key={g.title} className="relative aspect-[2/3]">
                 <Image
                   src={g.image}
                   alt={g.title}
                   fill
-                  sizes="(max-width: 640px) 45vw, 150px"
+                  sizes="(max-width: 1024px) 22vw, 100px"
                   className="object-cover"
                 />
-              </div>
-              <figcaption className="font-mono text-xs mt-1.5 leading-snug">
-                {g.title}
-              </figcaption>
-            </figure>
-          ))}
-        </div>
-      </section>
+              </li>
+            ))}
+          </ul>
+        </section>
 
-      {/* footer */}
-      <hr className="border-rule mt-14" />
-      <footer className="font-mono text-xs text-muted mt-5 space-y-1">
-        <p>{education}</p>
-        <p className="flex flex-wrap gap-x-4 gap-y-1">
-          <span>© 2026</span>
-          <span>built with next.js, no tracking scripts</span>
-          <a href={`mailto:${email}`}>{email}</a>
-        </p>
-      </footer>
-    </div>
+        <footer className="text-muted">
+          <p>© 2026 Tekeshwar Singh. No tracking scripts.</p>
+        </footer>
+      </div>
+    </main>
   );
 }
