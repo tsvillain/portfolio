@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
+import { play, type Sound } from "./sound";
 
 const menu = [
   { label: "Install Tam", href: "#about", run: "install" },
@@ -39,53 +40,129 @@ const jobs = {
     lines: [
       "Stopping peanut",
       "Error: peanut is a system process",
-      "Peanut is still asleep.",
     ],
     next: null,
   },
 };
+
+// a different answer each time she is petted
+const replies = [
+  "Peanut is still asleep.",
+  "Peanut moved one ear. This is not a yes.",
+  "Peanut has filed a bug against you.",
+  "Permission denied. Try treats.",
+];
+
+// page sections in the same order as the menu, so the phone can follow along
+const sections = ["about", "changelog", "apps", "issues", "opinions"];
+
+const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 export default function Phone() {
   const [selected, setSelected] = useState(0);
   const [job, setJob] = useState<keyof typeof jobs | null>(null);
   const [shown, setShown] = useState(0);
   const items = useRef<(HTMLAnchorElement | null)[]>([]);
+  const [pets, setPets] = useState(0);
+  const [sound, setSound] = useState(true);
+  const phone = useRef<HTMLDivElement>(null);
   const next = useRef<HTMLAnchorElement>(null);
 
-  const lines = job ? jobs[job].lines : [];
+  const lines: string[] = !job
+    ? []
+    : job === "peanut"
+      ? [...jobs.peanut.lines, replies[(pets - 1) % replies.length]]
+      : jobs[job].lines;
   const done = shown >= lines.length;
 
   useEffect(() => {
+    if (localStorage.getItem("sound") === "off") setSound(false);
+
+    const spy = new IntersectionObserver(
+      (entries) => {
+        const seen = entries.find((e) => e.isIntersecting);
+        if (seen) setSelected(sections.indexOf(seen.target.id));
+      },
+      { rootMargin: "-35% 0px -60%" },
+    );
+    for (const id of sections) {
+      const el = document.getElementById(id);
+      if (el) spy.observe(el);
+    }
+    return () => spy.disconnect();
+  }, []);
+
+  useEffect(() => {
     if (!job || done) return;
-    const t = setTimeout(() => setShown((n) => n + 1), 380);
+    const t = setTimeout(() => {
+      const last = shown + 1 === lines.length;
+      setShown(shown + 1);
+      if (job === "peanut") return;
+      if (last && job === "install") {
+        beep("done");
+        buzz();
+      } else if (job === "wipe" && shown === 1) {
+        beep("error");
+        buzz();
+      } else beep("tick");
+    }, 380);
     return () => clearTimeout(t);
-  }, [job, shown, done]);
+  });
+
+  function beep(s: Sound) {
+    if (sound) play(s);
+  }
+
+  function buzz() {
+    navigator.vibrate?.(60);
+    if (calm()) return;
+    phone.current?.animate(
+      { translate: ["0", "-3px", "3px", "-3px", "3px", "0"] },
+      { duration: 260 },
+    );
+  }
+
+  function toggleSound() {
+    localStorage.setItem("sound", sound ? "off" : "on");
+    setSound(!sound);
+    if (!sound) play("key");
+  }
 
   function start(name: keyof typeof jobs) {
-    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    setShown(still ? jobs[name].lines.length : 1);
+    if (name === "peanut") {
+      setPets(pets + 1);
+      beep("purr");
+    }
+    setShown(calm() ? 99 : 1);
     setJob(name);
   }
 
-  const move = (by: number) =>
+  function move(by: number) {
+    beep("key");
     setSelected((s) => (s + by + menu.length) % menu.length);
+  }
 
   return (
-    <div className="phone">
+    <div className="phone" ref={phone}>
       <button
         type="button"
         className="peanut"
         aria-label="Peanut the cat, asleep. Try to stop Peanut."
         onClick={() => start("peanut")}
       >
-        <Image
-          src="/peanut.webp"
-          alt=""
-          width={587}
-          height={832}
-          sizes="150px"
-          priority
-        />
+        {/* same picture twice: one clipped to the body, one to the tail */}
+        {["body", "tail"].map((part) => (
+          <Image
+            key={part}
+            className={part}
+            src="/peanut.webp"
+            alt=""
+            width={587}
+            height={832}
+            sizes="150px"
+            priority
+          />
+        ))}
       </button>
 
       <div className="screen">
@@ -99,13 +176,24 @@ export default function Phone() {
                 </li>
               ))}
             </ol>
+            {job === "install" && (
+              <progress
+                aria-label="Install progress"
+                max={lines.length}
+                value={Math.min(shown, lines.length)}
+              />
+            )}
             <div className="mt-4">
               {done && jobs[job].next && (
                 <a ref={next} href={jobs[job].next.href} data-selected="true">
                   {jobs[job].next.label}
                 </a>
               )}
-              <button type="button" onClick={() => setJob(null)}>
+              <button type="button" onClick={() => {
+                  beep("key");
+                  setJob(null);
+                }}
+              >
                 Back to menu
               </button>
             </div>
@@ -124,6 +212,7 @@ export default function Phone() {
                   onFocus={() => setSelected(i)}
                   onMouseEnter={() => setSelected(i)}
                   onClick={(e) => {
+                    beep("key");
                     if (!("run" in m)) return;
                     e.preventDefault();
                     start(m.run);
@@ -133,7 +222,10 @@ export default function Phone() {
                 </a>
               ))}
             </nav>
-            <p className="mt-5">
+            <button type="button" aria-pressed={sound} onClick={toggleSound}>
+              Sound: {sound ? "on" : "off"}
+            </button>
+            <p className="mt-4">
               Volume keys move. Power selects. Tapping works too.
             </p>
           </>

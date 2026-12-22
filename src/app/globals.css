@@ -277,7 +277,7 @@
   background: var(--color-holo);
 }
 .key:active::before {
-  width: 0.2rem;
+  width: 0.15rem;
 }
 /* she lies on the top edge: 68.5% of the image is above it, paws and tail
    hang below */
@@ -291,4 +291,60 @@
 .peanut img {
   width: auto;
   height: 13rem;
+}
+.peanut .body {
+  clip-path: polygon(0 0, 100% 0, 100% 70%, 80% 70%, 80% 100%, 0 100%);
+  transform-origin: 50% 68.5%;
+  animation: breathe 4.5s ease-in-out infinite;
+}
+.peanut .tail {
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(83% 69%, 88% 64.5%, 100% 62%, 100% 100%, 70% 100%, 83% 80%);
+  transform-origin: 90% 67%;
+  animation: sway 6s ease-in-out infinite;
+}
+.peanut:hover .tail,
+.peanut:focus-visible .tail {
+  animation-duration: 1.4s;
+}
+@keyframes breathe {
+  50% {
+    transform: scaleY(1.018);
+  }
+}
+@keyframes sway {
+  0%,
+  45%,
+  100% {
+    transform: rotate(0);
+  }
+  60% {
+    transform: rotate(7deg);
+  }
+  80% {
+    transform: rotate(-3deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .peanut img {
+    animation: none !important;
+  }
+}
+.screen progress {
+  display: block;
+  width: calc(100% - 1.8rem);
+  height: 0.6rem;
+  margin: 1rem 0.9rem 0;
+  appearance: none;
+  border: 1px solid var(--color-holo);
+}
+.screen progress::-webkit-progress-bar {
+  background: #000;
+}
+.screen progress::-webkit-progress-value {
+  background: var(--color-holo);
+}
+.screen progress::-moz-progress-bar {
+  background: var(--color-holo);
 }
