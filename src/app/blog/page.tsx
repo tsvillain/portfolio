@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Header from "../header";
 import { getAllPosts } from "../../data/posts";
 
 export const metadata: Metadata = {
@@ -12,28 +13,27 @@ export default function Blog() {
   const byNewest = getAllPosts();
 
   return (
-    <div className="max-w-[68ch] mx-auto px-5 py-16">
-      <p className="font-mono text-[13px] text-muted">
-        <Link href="/">back home</Link>
-      </p>
-
-      <h1 className="font-mono text-base font-semibold lowercase mt-8 mb-8">
-        blog
+    <>
+    <Header />
+    <main className="max-w-[68ch] mx-auto px-5 pt-10 pb-32">
+      <h1 className="text-6xl mb-12">
+        Blog
       </h1>
 
-      <section className="space-y-8">
+      <section className="space-y-10">
         {byNewest.map((p) => (
           <article key={p.slug}>
-            <p className="font-mono text-xs text-muted tabular-nums">
+            <p className="text-sm text-muted tabular-nums">
               {p.date}
             </p>
-            <p className="mt-1">
+            <h2 className="mt-1 text-2xl leading-snug">
               <Link href={`/blog/${p.slug}`}>{p.title}</Link>
-            </p>
+            </h2>
             <p className="mt-1 text-muted">{p.summary}</p>
           </article>
         ))}
       </section>
-    </div>
+    </main>
+    </>
   );
 }

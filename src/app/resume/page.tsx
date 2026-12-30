@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import Header from "../header";
 import {
   personalInfo,
   experiences,
@@ -37,7 +38,9 @@ export const metadata: Metadata = {
 
 export default function Resume() {
   return (
-    <div className="max-w-[68ch] mx-auto px-5 py-16">
+    <>
+    <Header />
+    <main className="max-w-[68ch] mx-auto px-5 pt-10 pb-32">
       {/* header */}
       <header className="flex flex-col sm:flex-row sm:items-center gap-6">
         <Image
@@ -46,16 +49,16 @@ export default function Resume() {
           width={112}
           height={112}
           priority
-          className="w-28 h-28 border border-ink"
+          className="w-28 h-28 rounded-3xl"
         />
         <div>
-          <h1 className="font-mono text-3xl font-bold tracking-tight">
+          <h1 className="text-5xl">
             {personalInfo.name}
           </h1>
-          <p className="font-mono text-sm text-muted mt-1">
+          <p className="text-muted mt-1">
             {personalInfo.tagline}
           </p>
-          <p className="font-mono text-[13px] text-muted mt-3 flex flex-wrap gap-x-4 gap-y-1">
+          <p className="text-[15px] text-muted mt-3 flex flex-wrap gap-x-4 gap-y-1">
             <Link href="/">home</Link>
             <Link href="/blog">blog</Link>
             {socialLinks.map((s) => (
@@ -90,7 +93,7 @@ export default function Resume() {
           On the side I run several projects at once with AI coding agents:{" "}
           <A href="https://www.pglens.org/">pglens</A>, a Postgres workstation
           that gives agents safe read-only access over MCP;{" "}
-          <A href="https://github.com/tsvillain/groundwork">groundwork</A>, the
+          <A href="https://gw.tsvillain.com/">groundwork</A>, the
           Agent Skill that keeps those agents on plan; and{" "}
           <A href="https://dryplate.dev/">Dryplate</A>, image tools that never
           upload your files. I have strong opinions about webhook idempotency
@@ -99,13 +102,13 @@ export default function Resume() {
       </section>
 
       {/* work */}
-      <h2 className="font-mono text-base font-semibold lowercase mt-14 mb-5">
-        work
+      <h2 className="text-4xl mt-20 mb-6">
+        Work
       </h2>
       <section className="space-y-8">
         {experiences.map((exp) => (
           <div key={exp.company}>
-            <p className="font-mono text-xs text-muted tabular-nums">
+            <p className="text-sm text-muted tabular-nums">
               {exp.period}
             </p>
             <p className="mt-1">
@@ -125,8 +128,8 @@ export default function Resume() {
       </section>
 
       {/* projects */}
-      <h2 className="font-mono text-base font-semibold lowercase mt-14 mb-5">
-        projects
+      <h2 className="text-4xl mt-20 mb-6">
+        Projects
       </h2>
       <section className="space-y-4">
         <p className="text-muted">
@@ -141,8 +144,8 @@ export default function Resume() {
       </section>
 
       {/* writing */}
-      <h2 className="font-mono text-base font-semibold lowercase mt-14 mb-5">
-        writing
+      <h2 className="text-4xl mt-20 mb-6">
+        Writing
       </h2>
       <section className="space-y-4">
         <p>
@@ -160,14 +163,14 @@ export default function Resume() {
       </section>
 
       {/* testimonials */}
-      <h2 className="font-mono text-base font-semibold lowercase mt-14 mb-5">
-        nice things people said
+      <h2 className="text-4xl mt-20 mb-6">
+        Nice things people said
       </h2>
       <section className="space-y-5">
         {testimonials.map((t) => (
-          <blockquote key={t.author} className="border-l-2 border-rule pl-4">
+          <blockquote key={t.author} className="rounded-2xl bg-well p-6">
             <p>&ldquo;{t.text}&rdquo;</p>
-            <p className="font-mono text-xs text-muted mt-1">
+            <p className="text-sm text-muted mt-1">
               {t.author}, {t.role}
             </p>
           </blockquote>
@@ -176,7 +179,7 @@ export default function Resume() {
 
       {/* footer */}
       <hr className="border-rule mt-14" />
-      <footer className="font-mono text-xs text-muted mt-5 space-y-1">
+      <footer className="text-sm text-muted mt-5 space-y-1">
         <p>{education}</p>
         <p className="flex flex-wrap gap-x-4 gap-y-1">
           <span>© 2026</span>
@@ -184,6 +187,7 @@ export default function Resume() {
           <a href={`mailto:${email}`}>{email}</a>
         </p>
       </footer>
-    </div>
+    </main>
+    </>
   );
 }
