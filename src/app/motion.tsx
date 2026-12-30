@@ -5,173 +5,215 @@ import { useEffect } from "react";
 const RISERS =
   ".home h2, .aside, .also li, .about-foot > *, .timeline > li, .issues li, .opinions li, .writing, .storage li, .mail, .site-foot li";
 
-const pinned = () =>
-  CSS.supports("animation-timeline: view()") &&
-  matchMedia(
-    "(prefers-reduced-motion: no-preference) and (min-width: 1024px) and (min-height: 640px)",
-  ).matches;
+// must match the query around the pinned deck in motion.css
+const PINNED =
+  "(prefers-reduced-motion: no-preference) and (min-width: 1024px) and (min-height: 640px)";
+
+const deckIsPinned = () =>
+  CSS.supports("animation-timeline: view()") && matchMedia(PINNED).matches;
+
+const clamp = (n: number, min: number, max: number) =>
+  Math.min(max, Math.max(min, n));
 
 // Everything here is an extra: without it the page is complete and still.
 export default function Motion() {
   useEffect(() => {
-    const off = new AbortController();
-    const { signal } = off;
-    const deck = document.querySelector<HTMLElement>(".deck");
-    const panels = [...document.querySelectorAll<HTMLElement>(".panel")];
-    // one step per wipe plus a pause on the last app; set in page.tsx
-    const steps = Number(deck?.style.getPropertyValue("--steps")) || 1;
+    const controller = new AbortController();
+    const { signal } = controller;
 
-    // --- the pinned deck: every panel shares one spot, so links and keyboard
-    // focus have to be turned into a scroll position
-    const goTo = (i: number, behavior: ScrollBehavior) => {
-      if (!deck) return;
-      const top = deck.getBoundingClientRect().top + scrollY;
-      const track = deck.offsetHeight - innerHeight;
-      scrollTo({ top: top + (track * (i + 0.08)) / steps, behavior });
-    };
-    const indexOf = (hash: string) => panels.findIndex((p) => `#${p.id}` === hash);
-
-    document.addEventListener(
-      "click",
-      (e) => {
-        const a = (e.target as Element).closest<HTMLAnchorElement>('a[href^="#"]');
-        const i = a ? indexOf(a.hash) : -1;
-        if (i < 0 || !pinned() || e.metaKey || e.ctrlKey || e.shiftKey) return;
-        e.preventDefault();
-        history.pushState(null, "", a!.hash);
-        goTo(i, "smooth");
-      },
-      { signal },
-    );
-    panels.forEach((p, i) =>
-      p.addEventListener(
-        "focusin",
-        (e) => {
-          if (pinned() && (e.target as Element).matches(":focus-visible")) goTo(i, "instant");
-        },
-        { signal },
-      ),
-    );
-    const start = indexOf(location.hash);
-    if (start >= 0 && pinned()) requestAnimationFrame(() => goTo(start, "instant"));
-
-    const rail = [...document.querySelectorAll<HTMLAnchorElement>(".rail a")];
-    const mark = () => {
-      if (!deck) return;
-      const done = -deck.getBoundingClientRect().top / (deck.offsetHeight - innerHeight);
-      const now = Math.max(0, Math.min(rail.length - 1, Math.round(done * steps - 0.1)));
-      rail.forEach((a, i) =>
-        i === now ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"),
-      );
-    };
-    mark();
-    addEventListener("scroll", mark, { passive: true, signal });
-
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return () => off.abort();
-
-    // --- rise into view. Only what is still below the fold gets hidden.
-    const seen = new IntersectionObserver(
-      (entries) => {
-        for (const { isIntersecting, target } of entries) {
-          if (!isIntersecting) continue;
-          seen.unobserve(target);
-          target.classList.remove("wait");
-          target.querySelectorAll<HTMLElement>(".stats dd").forEach(countUp);
-        }
-      },
-      { rootMargin: "0px 0px -8%" },
-    );
-    document.documentElement.classList.add("js");
-    document.querySelectorAll<HTMLElement>(RISERS).forEach((el) => {
-      if (el.getBoundingClientRect().top < innerHeight) return;
-      const order = [...el.parentElement!.children].indexOf(el);
-      el.style.setProperty("--order", String(el.matches("h2") ? 0 : order % 6));
-      el.classList.add("rise", "wait");
-      seen.observe(el);
-    });
-
-    // --- pointer: name letters lift, dock icons swell, portrait leans
-    if (matchMedia("(hover: hover)").matches) {
-      const near = (
-        zone: string,
-        items: string,
-        radius: number,
-        apply: (el: HTMLElement, pull: number, side: number) => void,
-      ) => {
-        const box = document.querySelector<HTMLElement>(zone);
-        if (!box) return;
-        const els = [...box.querySelectorAll<HTMLElement>(items)];
-        let centers: number[] = [];
-        box.addEventListener(
-          "pointerenter",
-          () => {
-            // offsets, not rects: rects would include the transforms set below
-            const left = box.getBoundingClientRect().left;
-            centers = els.map((el) => {
-              let x = el.offsetWidth / 2;
-              for (let n: HTMLElement | null = el; n && n !== box; n = n.offsetParent as HTMLElement | null)
-                x += n.offsetLeft;
-              return left + x;
-            });
-          },
-          { signal },
-        );
-        box.addEventListener(
-          "pointermove",
-          (e) =>
-            els.forEach((el, i) => {
-              const d = (centers[i] - e.clientX) / radius;
-              const pull = Math.abs(d) < 1 ? (1 + Math.cos(Math.PI * d)) / 2 : 0;
-              apply(el, pull, Math.max(-1, Math.min(1, d)));
-            }),
-          { signal },
-        );
-        box.addEventListener("pointerleave", () => els.forEach((el) => (el.style.transform = "")), {
-          signal,
-        });
-      };
-      near(".nameplate h1", ".letter", 260, (el, pull) => {
-        el.style.transform = `translateY(${-0.09 * pull}em)`;
-      });
-      near(".dock", "li", 150, (el, pull, side) => {
-        el.style.transform = `translateX(${side * 10}px) scale(${1 + 0.32 * pull})`;
-      });
-
-      const face = document.querySelector<HTMLElement>(".nameplate img");
-      document.querySelector(".hero")?.addEventListener(
-        "pointermove",
-        (e) => {
-          const { clientX, clientY } = e as PointerEvent;
-          const x = clientX / innerWidth - 0.5;
-          const y = clientY / innerHeight - 0.5;
-          if (face) face.style.transform = `translate(${x * 26}px, ${y * 12}px) rotate(${x * 1.6}deg)`;
-        },
-        { signal },
-      );
+    driveDeck(signal);
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      riseIntoView(signal);
+      if (matchMedia("(hover: hover)").matches) followPointer(signal);
     }
-
-    return () => {
-      off.abort();
-      seen.disconnect();
-      document.querySelectorAll(".wait").forEach((el) => el.classList.remove("wait"));
-    };
+    return () => controller.abort();
   }, []);
 
   return null;
 }
 
-// "600,000+" counts up to itself, keeping whatever surrounds the digits
+// While pinned, every panel sits in the same spot. Links, keyboard focus and
+// the rail have to be translated to and from a scroll position.
+function driveDeck(signal: AbortSignal) {
+  const deck = document.querySelector<HTMLElement>(".deck");
+  if (!deck) return;
+  const panels = [...deck.querySelectorAll<HTMLElement>(".panel")];
+  const rail = [...deck.querySelectorAll<HTMLAnchorElement>(".rail a")];
+  const steps = Number(deck.style.getPropertyValue("--steps"));
+  const settled = 0.08; // how far past its wipe a panel has fully arrived
+
+  const track = () => deck.offsetHeight - innerHeight;
+  const indexOf = (hash: string) =>
+    panels.findIndex((p) => `#${p.id}` === hash);
+  const goTo = (i: number, behavior: ScrollBehavior) => {
+    const top = deck.getBoundingClientRect().top + scrollY;
+    scrollTo({ top: top + (track() * (i + settled)) / steps, behavior });
+  };
+
+  document.addEventListener(
+    "click",
+    (e) => {
+      const link = (e.target as Element).closest<HTMLAnchorElement>(
+        'a[href^="#"]',
+      );
+      const i = link ? indexOf(link.hash) : -1;
+      if (!link || i < 0 || !deckIsPinned()) return;
+      if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+      e.preventDefault();
+      history.pushState(null, "", link.hash);
+      goTo(i, "smooth");
+    },
+    { signal },
+  );
+
+  panels.forEach((panel, i) =>
+    panel.addEventListener(
+      "focusin",
+      (e) => {
+        const byKeyboard = (e.target as Element).matches(":focus-visible");
+        if (byKeyboard && deckIsPinned()) goTo(i, "instant");
+      },
+      { signal },
+    ),
+  );
+
+  const markRail = () => {
+    const step = (-deck.getBoundingClientRect().top / track()) * steps;
+    const current = clamp(Math.round(step - 0.1), 0, rail.length - 1);
+    rail.forEach((a, i) =>
+      i === current
+        ? a.setAttribute("aria-current", "true")
+        : a.removeAttribute("aria-current"),
+    );
+  };
+  markRail();
+  addEventListener("scroll", markRail, { passive: true, signal });
+
+  const linked = indexOf(location.hash);
+  if (linked >= 0 && deckIsPinned())
+    requestAnimationFrame(() => goTo(linked, "instant"));
+}
+
+// Hides only what is still below the fold, then lets it rise as it arrives.
+function riseIntoView(signal: AbortSignal) {
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const { isIntersecting, target } of entries) {
+        if (!isIntersecting) continue;
+        observer.unobserve(target);
+        target.classList.remove("wait");
+        target.querySelectorAll<HTMLElement>(".stats dd").forEach(countUp);
+      }
+    },
+    { rootMargin: "0px 0px -8%" },
+  );
+
+  document.documentElement.classList.add("js");
+  for (const el of document.querySelectorAll<HTMLElement>(RISERS)) {
+    if (el.getBoundingClientRect().top < innerHeight) continue;
+    const order = el.matches("h2")
+      ? 0
+      : [...el.parentElement!.children].indexOf(el) % 6;
+    el.style.setProperty("--order", String(order));
+    el.classList.add("rise", "wait");
+    observer.observe(el);
+  }
+
+  signal.addEventListener("abort", () => {
+    observer.disconnect();
+    document
+      .querySelectorAll(".wait")
+      .forEach((el) => el.classList.remove("wait"));
+  });
+}
+
+// "600,000+" counts up to itself, keeping whatever surrounds the digits.
 function countUp(el: HTMLElement) {
   const text = el.textContent ?? "";
   const digits = text.match(/[\d,]+/)?.[0];
   if (!digits) return;
   const end = Number(digits.replaceAll(",", ""));
-  const t0 = performance.now();
+  const start = performance.now();
   const step = (now: number) => {
-    const t = Math.min(1, (now - t0) / 1400);
+    const t = Math.min(1, (now - start) / 1400);
     const value = Math.round(end * (1 - (1 - t) ** 4));
-    el.textContent = t < 1 ? text.replace(digits, value.toLocaleString("en-US")) : text;
+    el.textContent =
+      t < 1 ? text.replace(digits, value.toLocaleString("en-US")) : text;
     if (t < 1) requestAnimationFrame(step);
   };
   requestAnimationFrame(step);
+}
+
+// Name letters lift, dock icons swell, the portrait leans.
+function followPointer(signal: AbortSignal) {
+  swell(
+    ".nameplate h1",
+    ".letter",
+    260,
+    signal,
+    (pull) => `translateY(${-0.09 * pull}em)`,
+  );
+  swell(
+    ".dock",
+    "li",
+    150,
+    signal,
+    (pull, side) => `translateX(${side * 10}px) scale(${1 + 0.32 * pull})`,
+  );
+
+  const portrait = document.querySelector<HTMLElement>(".nameplate img");
+  document.querySelector<HTMLElement>(".hero")?.addEventListener(
+    "pointermove",
+    (e) => {
+      const x = e.clientX / innerWidth - 0.5;
+      const y = e.clientY / innerHeight - 0.5;
+      if (portrait)
+        portrait.style.transform = `translate(${x * 26}px, ${y * 12}px) rotate(${x * 1.6}deg)`;
+    },
+    { signal },
+  );
+}
+
+// Transforms each item by its horizontal distance to the pointer. `pull` is 1
+// under the pointer and 0 at `radius`; `side` runs from -1 (left) to 1 (right).
+function swell(
+  zone: string,
+  itemSelector: string,
+  radius: number,
+  signal: AbortSignal,
+  transform: (pull: number, side: number) => string,
+) {
+  const box = document.querySelector<HTMLElement>(zone);
+  if (!box) return;
+  const items = [...box.querySelectorAll<HTMLElement>(itemSelector)];
+  let centers: number[] = [];
+
+  const measure = () => {
+    const left = box.getBoundingClientRect().left;
+    centers = items.map((el) => left + centerWithin(el, box));
+  };
+  const move = (e: PointerEvent) => {
+    if (!centers.length) measure(); // the pointer was already here on load
+    items.forEach((el, i) => {
+      const side = clamp((centers[i] - e.clientX) / radius, -1, 1);
+      const pull = (1 + Math.cos(Math.PI * side)) / 2;
+      el.style.transform = transform(pull, side);
+    });
+  };
+  const reset = () => items.forEach((el) => (el.style.transform = ""));
+
+  box.addEventListener("pointerenter", measure, { signal });
+  box.addEventListener("pointermove", move, { signal });
+  box.addEventListener("pointerleave", reset, { signal });
+}
+
+// From offsets, not rects: rects would include the transforms swell() sets.
+function centerWithin(el: HTMLElement, box: HTMLElement) {
+  let x = el.offsetWidth / 2;
+  let node: Element | null = el;
+  while (node instanceof HTMLElement && node !== box) {
+    x += node.offsetLeft;
+    node = node.offsetParent;
+  }
+  return x;
 }

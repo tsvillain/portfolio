@@ -69,7 +69,7 @@ export default function Prose({ html }: { html: string }) {
   return (
     <div
       ref={ref}
-      className="prose-eink mt-10"
+      className="prose mt-10"
       dangerouslySetInnerHTML={{ __html: html }}
     />
   );

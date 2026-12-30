@@ -55,26 +55,22 @@ export default async function PostPage({
 
   return (
     <>
-    <Header />
-    <main className="max-w-[68ch] mx-auto px-5 pt-10 pb-32">
-      <p className="text-[15px] text-muted">
-        <Link href="/blog">back to the blog</Link>
-      </p>
+      <Header />
+      <main className="max-w-[68ch] mx-auto px-5 pt-10 pb-32">
+        <p className="text-[15px] text-muted">
+          <Link href="/blog">back to the blog</Link>
+        </p>
 
-      <h1 className="text-[clamp(2.25rem,6vw,3.5rem)] mt-8">
-        {post.title}
-      </h1>
-      <p className="text-sm text-muted tabular-nums mt-2">
-        {post.date}
-      </p>
+        <h1 className="text-[clamp(2.25rem,6vw,3.5rem)] mt-8">{post.title}</h1>
+        <p className="text-sm text-muted tabular-nums mt-2">{post.date}</p>
 
-      <Prose html={html} />
+        <Prose html={html} />
 
-      <hr className="border-rule mt-14" />
-      <footer className="text-sm text-muted mt-5">
-        <Link href="/blog">more posts</Link>
-      </footer>
-    </main>
+        <hr className="border-rule mt-14" />
+        <footer className="text-sm text-muted mt-5">
+          <Link href="/blog">more posts</Link>
+        </footer>
+      </main>
     </>
   );
 }

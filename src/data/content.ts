@@ -190,12 +190,22 @@ export const changelog = [
   },
 ];
 
-export const apps = [
+type App = {
+  id: string; // also the #anchor and the .tint-* class in home.css
+  name: string;
+  icon?: string;
+  mark?: string; // initials, shown when there is no icon
+  shot: string;
+  href: string;
+  what: string;
+  permission: string;
+};
+
+export const apps: App[] = [
   {
     id: "pglens",
     name: "pglens",
     icon: "/apps/pglens-icon.webp",
-    mark: "",
     shot: "/apps/pglens.webp",
     href: "https://www.pglens.org/",
     what: "A Postgres viewer, because I got tired of pgAdmin. Coding agents can use it too.",
@@ -205,7 +215,6 @@ export const apps = [
     id: "transform",
     name: "Transform",
     icon: "/apps/transform-icon.svg",
-    mark: "",
     shot: "/apps/transform.webp",
     href: "https://transformgym.app/",
     what: "Remembers what you lifted last week and plans the next one.",
@@ -214,8 +223,7 @@ export const apps = [
   {
     id: "groundwork",
     name: "groundwork",
-    icon: null,
-    mark: "gw",
+    mark: "gw", // no icon of its own yet
     shot: "/apps/groundwork.webp",
     href: "https://gw.tsvillain.com/",
     what: "Makes a coding agent plan before it codes, so no session starts with \u201cwhere was I?\u201d",
@@ -225,7 +233,6 @@ export const apps = [
     id: "watchitbreak",
     name: "Watch It Break",
     icon: "/apps/watchitbreak.svg",
-    mark: "",
     shot: "/apps/watchitbreak.webp",
     href: "https://watchitbreak.vercel.app/",
     what: "A system design simulator. You build it, traffic breaks it, you fix it.",
@@ -235,7 +242,6 @@ export const apps = [
     id: "dryplate",
     name: "Dryplate",
     icon: "/apps/dryplate.svg",
-    mark: "",
     shot: "/apps/dryplate.webp",
     href: "https://dryplate.dev/",
     what: "Free image tools that run in your browser.",
