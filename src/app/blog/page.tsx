@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Header from "../header";
 import { getAllPosts } from "../../data/posts";
 
 export const metadata: Metadata = {
   title: "Blog — Tekeshwar Singh",
-  description: "Notes on backend, payments, AI, and things I broke in production.",
+  description:
+    "Notes on backend, payments, AI, and things I broke in production.",
   alternates: { canonical: "/blog" },
 };
 
@@ -12,28 +14,23 @@ export default function Blog() {
   const byNewest = getAllPosts();
 
   return (
-    <div className="max-w-[68ch] mx-auto px-5 py-16">
-      <p className="font-mono text-[13px] text-muted">
-        <Link href="/">back home</Link>
-      </p>
+    <>
+      <Header />
+      <main className="max-w-[68ch] mx-auto px-5 pt-10 pb-32">
+        <h1 className="text-6xl mb-12">Blog</h1>
 
-      <h1 className="font-mono text-base font-semibold lowercase mt-8 mb-8">
-        blog
-      </h1>
-
-      <section className="space-y-8">
-        {byNewest.map((p) => (
-          <article key={p.slug}>
-            <p className="font-mono text-xs text-muted tabular-nums">
-              {p.date}
-            </p>
-            <p className="mt-1">
-              <Link href={`/blog/${p.slug}`}>{p.title}</Link>
-            </p>
-            <p className="mt-1 text-muted">{p.summary}</p>
-          </article>
-        ))}
-      </section>
-    </div>
+        <section className="space-y-10">
+          {byNewest.map((p) => (
+            <article key={p.slug}>
+              <p className="text-sm text-muted tabular-nums">{p.date}</p>
+              <h2 className="mt-1 text-2xl leading-snug">
+                <Link href={`/blog/${p.slug}`}>{p.title}</Link>
+              </h2>
+              <p className="mt-1 text-muted">{p.summary}</p>
+            </article>
+          ))}
+        </section>
+      </main>
+    </>
   );
 }

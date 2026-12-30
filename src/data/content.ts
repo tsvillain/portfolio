@@ -78,7 +78,13 @@ export const projects = [
     title: "groundwork",
     description:
       "An Agent Skill that interviews you and writes the planning docs every AI coding agent follows, then keeps them current. Works with Claude Code, Codex, and Cursor.",
-    link: "https://github.com/tsvillain/groundwork",
+    link: "https://gw.tsvillain.com/",
+  },
+  {
+    title: "Watch It Break",
+    description:
+      "A free system design simulator: build a design, run traffic into an incident, fix what failed, and explain why. 28 levels, in the browser.",
+    link: "https://watchitbreak.vercel.app/",
   },
   {
     title: "Dryplate",
@@ -184,31 +190,86 @@ export const changelog = [
   },
 ];
 
-export const apps = [
+type App = {
+  id: string; // also the #anchor and the .tint-* class in home.css
+  name: string;
+  icon?: string;
+  mark?: string; // initials, shown when there is no icon
+  shot: string;
+  href: string;
+  what: string;
+  permission: string;
+};
+
+export const apps: App[] = [
   {
+    id: "pglens",
     name: "pglens",
+    icon: "/apps/pglens-icon.webp",
+    shot: "/apps/pglens.webp",
     href: "https://www.pglens.org/",
     what: "A Postgres viewer, because I got tired of pgAdmin. Coding agents can use it too.",
     permission: "Read everything. Change nothing until you click approve.",
   },
   {
+    id: "transform",
+    name: "Transform",
+    icon: "/apps/transform-icon.svg",
+    shot: "/apps/transform.webp",
+    href: "https://transformgym.app/",
+    what: "Remembers what you lifted last week and plans the next one.",
+    permission: "Judge your sets every Sunday.",
+  },
+  {
+    id: "groundwork",
     name: "groundwork",
-    href: "https://github.com/tsvillain/groundwork",
+    mark: "gw", // no icon of its own yet
+    shot: "/apps/groundwork.webp",
+    href: "https://gw.tsvillain.com/",
     what: "Makes a coding agent plan before it codes, so no session starts with \u201cwhere was I?\u201d",
     permission: "Ask you questions. Reject \u201cclean and modern\u201d as an answer.",
   },
   {
+    id: "watchitbreak",
+    name: "Watch It Break",
+    icon: "/apps/watchitbreak.svg",
+    shot: "/apps/watchitbreak.webp",
+    href: "https://watchitbreak.vercel.app/",
+    what: "A system design simulator. You build it, traffic breaks it, you fix it.",
+    permission: "Take down your server at minute three. No sign-up needed.",
+  },
+  {
+    id: "dryplate",
     name: "Dryplate",
+    icon: "/apps/dryplate.svg",
+    shot: "/apps/dryplate.webp",
     href: "https://dryplate.dev/",
     what: "Free image tools that run in your browser.",
     permission: "None. Your files never leave your device.",
   },
+];
+
+// smaller things, listed under the app panels
+export const alsoShipped = [
   {
-    name: "Transform",
-    href: "https://transform.tsvillain.com",
-    what: "Remembers what you lifted last week and plans the next one.",
-    permission: "Judge your sets every Sunday.",
+    name: "NerdStats",
+    href: "https://github.com/tsvillain/nerdstats",
+    icon: "/apps/nerdstats.svg",
+    what: "A macOS menu bar system monitor.",
   },
+  {
+    name: "Wallbay",
+    href: "https://github.com/tsvillain/Wallbay",
+    icon: "/apps/wallbay-icon.webp",
+    what: "A Flutter wallpaper app, on the Play Store.",
+  },
+];
+
+// every figure here is already stated on /resume or in the changelog
+export const stats = [
+  { value: "600,000+", label: "farms on the platform I work on" },
+  { value: "130+", label: "creators on the backend I owned" },
+  { value: "90%", label: "cut from an audio streaming bill" },
 ];
 
 export const issues = [

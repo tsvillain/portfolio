@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Marked } from "marked";
 import { getAllPosts, getPost } from "../../../data/posts";
+import Header from "../../header";
 import Prose from "../prose";
 
 export const dynamicParams = false;
@@ -53,24 +54,23 @@ export default async function PostPage({
   const html = md.parse(post.content) as string;
 
   return (
-    <div className="max-w-[68ch] mx-auto px-5 py-16">
-      <p className="font-mono text-[13px] text-muted">
-        <Link href="/blog">back to the blog</Link>
-      </p>
+    <>
+      <Header />
+      <main className="max-w-[68ch] mx-auto px-5 pt-10 pb-32">
+        <p className="text-[15px] text-muted">
+          <Link href="/blog">back to the blog</Link>
+        </p>
 
-      <h1 className="font-mono text-2xl font-bold tracking-tight mt-8 leading-snug">
-        {post.title}
-      </h1>
-      <p className="font-mono text-xs text-muted tabular-nums mt-2">
-        {post.date}
-      </p>
+        <h1 className="text-[clamp(2.25rem,6vw,3.5rem)] mt-8">{post.title}</h1>
+        <p className="text-sm text-muted tabular-nums mt-2">{post.date}</p>
 
-      <Prose html={html} />
+        <Prose html={html} />
 
-      <hr className="border-rule mt-14" />
-      <footer className="font-mono text-xs text-muted mt-5">
-        <Link href="/blog">more posts</Link>
-      </footer>
-    </div>
+        <hr className="border-rule mt-14" />
+        <footer className="text-sm text-muted mt-5">
+          <Link href="/blog">more posts</Link>
+        </footer>
+      </main>
+    </>
   );
 }

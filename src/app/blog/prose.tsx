@@ -12,16 +12,21 @@ export default function Prose({ html }: { html: string }) {
     const nodes = el?.querySelectorAll<HTMLElement>(".mermaid");
     if (!nodes || nodes.length === 0) return;
 
-    // Pull the e-ink palette straight from the CSS tokens so diagrams match
-    // the rest of the site and there's no second copy of the colors to drift.
-    const css = getComputedStyle(document.documentElement);
-    const tok = (n: string) => css.getPropertyValue(n).trim() || undefined;
+    // Resolve the tokens on the figure itself: it is pinned to the light scheme
+    // (mermaid bakes colours in, so it could not follow the theme toggle), and
+    // mermaid needs plain rgb(), not light-dark().
+    const probe = nodes[0].appendChild(document.createElement("i"));
+    const tok = (n: string) => {
+      probe.style.color = `var(${n})`;
+      return getComputedStyle(probe).color;
+    };
     const paper = tok("--color-paper");
     const ink = tok("--color-ink");
     const muted = tok("--color-muted");
-    // mermaid sizes node boxes by measuring text, so it needs the real family
-    // name (not a var()) and the font loaded first, or labels come out clipped
-    const mono = `${tok("--font-jbmono") ?? ""}, monospace`;
+    probe.remove();
+    // mermaid sizes node boxes by measuring text, so it needs a real family
+    // name, not a var()
+    const mono = "Menlo, Consolas, monospace";
 
     let cancelled = false;
     Promise.all([import("mermaid"), document.fonts.ready]).then(([{ default: mermaid }]) => {
@@ -64,7 +69,7 @@ export default function Prose({ html }: { html: string }) {
   return (
     <div
       ref={ref}
-      className="prose-eink mt-10"
+      className="prose mt-10"
       dangerouslySetInnerHTML={{ __html: html }}
     />
   );

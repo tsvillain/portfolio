@@ -1,36 +1,62 @@
-/* Hallmark · checked: 2026-10-28 · genre: editorial (inferred: a personal site and blog, read top to bottom)
- * floor: 0 FAIL · fixed: 9 (1, 10, 26a, 26b, 27, 34, 40, 63, F3) · structural: 3 printed (6b, 42, 58)
- * built: the project · redesign: polish · v2.0.0 */
-/* Hallmark · waive 64 · display is mono: the h1 name and every h2 head are set in JetBrains Mono · the e-ink terminal voice of this portfolio is mono, so its meta rows are too */
+/* Hallmark · shape: Name, then a deck of apps · genre: atmospheric · theme: custom · redesign: full · job: try · idea: "a person introduced by the things they installed" · vibe: "big name, dark app panels, palm green" · paper: #f8faf5 · accent: #2f5d3a · display: Bricolage Grotesque · body: Geist · hero: name set over the portrait, dock below · nav: centred pill, docked to the bottom on phones · footer: one large email link over a link row · imagery: the product · signature: each app opens as a circle from its own icon
+ * axes: light/grotesk-heavy/chromatic-green · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H5 E4 S4 R3 V4 · weakest: R, left out the stat strip, year bar and rotating status that the reference puts in its hero */
+/* Hallmark · dropped "I used to put custom OSes on phones. Now I work on tractors." · it is the hero sentence now, the name is the h1 */
+/* Hallmark · waive 49b · the wrapping links are post titles at 320px · blog post titles are real phrases and stay as written */
 
 @import "tailwindcss";
+@import "./home.css";
+@import "./motion.css";
 
 @theme inline {
-  --font-sans: var(--font-roboto), system-ui, -apple-system, sans-serif;
-  --font-mono: var(--font-jbmono), ui-monospace, SFMono-Regular, Menlo,
-    monospace;
-  --font-display: var(--font-mono);
+  --font-sans: var(--font-geist), system-ui, sans-serif;
+  --font-display: var(--font-bricolage), var(--font-geist), sans-serif;
+  --font-accent: var(--font-instrument), Georgia, serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
 @theme {
-  --color-paper: #e8ecee;
-  --color-ink: #14191c;
-  --color-muted: #526069;
-  --color-rule: #c0c9ce;
-  --color-holo: #33b5e5;
+  --color-paper: light-dark(#f8faf5, #0e130d);
+  --color-well: light-dark(#ecf1e5, #182016);
+  --color-ink: light-dark(#141b13, #f0f4ea);
+  --color-muted: light-dark(#55614f, #a0ad98);
+  --color-rule: light-dark(#d3dccb, #2c3828);
+  --color-leaf: light-dark(#2f5d3a, #a8c686);
+  --color-leaf-press: light-dark(#234a2d, #bdd69f);
+  --color-on-leaf: light-dark(#f8faf5, #141b13);
+  --color-sky: light-dark(#e1ebd4, #1f2b1b);
+  --color-stage: #14251a;
+  --color-stage-ink: #eef4e6;
+  --color-stage-muted: #b4c4ab;
+  --color-sprout: #a8c686;
+
+  --color-pglens: #0e1430;
+  --color-pglens-accent: #a3b0ff;
+  --color-transform: #34140a;
+  --color-transform-accent: #ff8a63;
+  --color-groundwork: #f3cf2b;
+  --color-groundwork-accent: #17170f;
+  --color-watchitbreak: #b2331f;
+  --color-watchitbreak-accent: #faf8f3;
+  --color-dryplate: #1d1b18;
+  --color-dryplate-accent: #ffb020;
+  --color-panel-ink: #f5f3ee;
+  --color-shade: rgb(10 16 9 / 0.22);
 }
 
-/* cursor glyphs: data URIs can't read var(), so the ink/paper hexes live here
-   beside the colour tokens they mirror */
 :root {
-  --cursor-arrow:
-    url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='26' viewBox='0 0 20 22'><path d='M3 1 L3 19 L7.5 15 L10.5 21 L13 20 L10 14 L16 14 Z' fill='%2314191c' stroke='%23e8ecee' stroke-width='1.2' stroke-linejoin='round'/></svg>")
-      4 1,
-    auto;
-  --cursor-link:
-    url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='20' viewBox='0 0 12 16'><rect x='1' y='1' width='10' height='14' fill='%2314191c' stroke='%23e8ecee' stroke-width='1.2'/></svg>")
-      8 9,
-    pointer;
+  color-scheme: light dark;
+  --page: 88rem;
+  --gutter: clamp(1.25rem, 4.2vw, 3.75rem);
+  /* distance from the window edge to the content, for full-bleed sections */
+  --edge: max(var(--gutter), calc((100% - var(--page)) / 2 + 3.75rem));
+  --column-gap: clamp(2rem, 6vw, 6rem);
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
 }
 
 @layer base {
@@ -38,313 +64,115 @@
   body {
     overflow-x: clip;
   }
-
+  html {
+    scroll-behavior: smooth;
+  }
   body {
     @apply bg-paper text-ink font-sans;
     font-size: 17px;
-    line-height: 1.65;
-    -webkit-font-smoothing: none;
-    -moz-osx-font-smoothing: grayscale;
-    position: relative;
-    animation: eink-refresh 0.35s steps(1, end) 1;
-    cursor: var(--cursor-arrow);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    text-wrap: pretty;
   }
-
-  /* ponytail: fake e-ink pixel grain via CSS noise, no image asset / lib needed */
-  body::after {
-    content: "";
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    mix-blend-mode: multiply;
-    opacity: 0.05;
-    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
-  }
-
-  a {
-    text-decoration: underline;
-    text-decoration-color: var(--color-muted);
-    text-underline-offset: 3px;
-    cursor: var(--cursor-link);
-  }
-
-  a:hover,
-  a:focus-visible {
-    background: var(--color-ink);
-    color: var(--color-paper);
-    text-decoration: none;
-  }
-
-  /* instant ring, no transition: e-ink has no in-between frames */
-  :focus-visible {
-    outline: 2px solid var(--color-ink);
-    outline-offset: 2px;
-  }
-
-  a:active {
-    background: var(--color-muted);
-    color: var(--color-paper);
-  }
-
   h1,
-  h2 {
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.045em;
+    line-height: 1.02;
     text-wrap: balance;
     overflow-wrap: break-word;
     min-width: 0;
   }
-
-  ::selection {
-    background: var(--color-ink);
-    color: var(--color-paper);
+  a {
+    text-decoration: underline;
+    text-decoration-color: var(--color-rule);
+    text-underline-offset: 0.2em;
   }
-
-  h2::before {
-    content: "## ";
-    color: var(--color-muted);
+  a:hover {
+    text-decoration-color: currentColor;
+  }
+  a:active {
+    color: var(--color-leaf);
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-leaf);
+    outline-offset: 3px;
+  }
+  ::selection {
+    background: var(--color-leaf);
+    color: var(--color-on-leaf);
   }
 
   /* blog post body */
-  .prose-eink > * + * {
-    margin-top: 1rem;
+  .prose > * + * {
+    margin-top: 1.1rem;
   }
-  .prose-eink h2 {
-    @apply font-mono text-base font-semibold lowercase;
-    margin-top: 2.5rem;
+  .prose h2 {
+    font-size: 1.9rem;
+    margin-top: 3.25rem;
   }
-  .prose-eink h3 {
-    @apply font-mono text-sm font-semibold;
-    margin-top: 1.75rem;
+  .prose h3 {
+    font-size: 1.35rem;
+    margin-top: 2.25rem;
   }
-  .prose-eink ul,
-  .prose-eink ol {
+  .prose ul,
+  .prose ol {
     padding-left: 1.25rem;
     list-style: disc;
   }
-  .prose-eink ol {
+  .prose ol {
     list-style: decimal;
   }
-  .prose-eink li::marker {
+  .prose li::marker {
     color: var(--color-muted);
   }
-  .prose-eink li + li {
+  .prose li + li {
     margin-top: 0.4rem;
   }
-  .prose-eink blockquote {
-    border-left: 2px solid var(--color-rule);
-    padding-left: 1rem;
-    color: var(--color-muted);
+  .prose blockquote {
+    background: var(--color-well);
+    border-radius: 1rem;
+    padding: 1rem 1.25rem;
   }
-  .prose-eink code {
+  .prose code {
     @apply font-mono;
     font-size: 0.85em;
-    background: var(--color-rule);
-    padding: 0.05em 0.35em;
+    background: var(--color-well);
+    border-radius: 0.3rem;
+    padding: 0.1em 0.35em;
   }
-  .prose-eink pre {
-    border: 1px solid var(--color-rule);
-    padding: 1rem;
+  .prose pre {
+    background: var(--color-well);
+    border-radius: 1rem;
+    padding: 1.25rem;
     overflow-x: auto;
   }
-  .prose-eink pre code {
+  .prose pre code {
     background: none;
     padding: 0;
   }
-  .prose-eink pre.mermaid {
-    border: none;
-    padding: 0;
-    overflow-x: auto;
+  /* mermaid bakes its colours in, so its figure stays light in both themes */
+  .prose pre.mermaid {
+    color-scheme: light;
+    background: var(--color-paper);
+    color: var(--color-ink);
     text-align: center;
   }
-  /* mermaid fits diagrams to their box; a floor keeps labels legible (narrow
-     screens scroll), and wide screens let the figure out past the text column */
-  .prose-eink pre.mermaid svg {
+  /* a floor keeps labels legible (narrow screens scroll), and wide screens let
+     the figure out past the text column */
+  .prose pre.mermaid svg {
     min-width: 40rem;
   }
   @media (min-width: 72rem) {
-    .prose-eink pre.mermaid {
+    .prose pre.mermaid {
       margin-inline: -12rem;
     }
   }
-  /* flat e-ink corners: kill mermaid's rounded node rects */
-  .prose-eink .mermaid rect {
-    rx: 0;
-    ry: 0;
-  }
-
   @media (prefers-reduced-motion: reduce) {
-    body {
-      animation: none;
+    html {
+      scroll-behavior: auto;
     }
   }
-
-  @keyframes eink-refresh {
-    0% {
-      filter: invert(1);
-    }
-    25% {
-      filter: invert(0);
-    }
-    50% {
-      filter: invert(1);
-    }
-    100% {
-      filter: invert(0);
-    }
-  }
-}
-
-/* home: a phone in recovery mode */
-.rom h1,
-.rom h2 {
-  font-stretch: 75%;
-  font-weight: 800;
-  letter-spacing: -0.015em;
-}
-.rom h2::before {
-  content: none;
-}
-.rom section {
-  scroll-margin-top: 2rem;
-}
-.phone {
-  position: relative;
-  width: min(100%, 20rem);
-  background: #23292d;
-  border-radius: 2.4rem;
-  padding: 3rem 0.8rem 3.4rem;
-}
-.phone::before {
-  /* earpiece */
-  content: "";
-  position: absolute;
-  top: 1.4rem;
-  left: 50%;
-  translate: -50%;
-  width: 3.5rem;
-  height: 0.3rem;
-  border-radius: 1rem;
-  background: #0b0e10;
-}
-.screen {
-  background: #000;
-  color: var(--color-holo);
-  height: 27rem;
-  padding: 1rem 0;
-  font-family: var(--font-mono);
-  font-size: 0.875rem;
-  line-height: 1.5;
-  overflow-y: auto;
-}
-.screen > p,
-.screen li > p {
-  padding-inline: 0.9rem;
-}
-.screen a,
-.screen button {
-  display: block;
-  width: 100%;
-  text-align: left;
-  padding: 0.55rem 0.9rem;
-  text-decoration: none;
-  cursor: var(--cursor-link);
-}
-.screen a:hover,
-.screen button:hover,
-.screen [data-selected="true"] {
-  background: var(--color-holo);
-  color: #000;
-}
-.screen :focus-visible {
-  outline: 2px solid #fff;
-  outline-offset: -2px;
-}
-/* side keys: thin bar, generous hit area */
-.key {
-  position: absolute;
-  right: -1.35rem;
-  width: 1.75rem;
-  cursor: var(--cursor-link);
-}
-.key::before {
-  content: "";
-  position: absolute;
-  inset: 2px auto 2px 0.4rem;
-  width: 0.4rem;
-  background: #3b454b;
-  border-radius: 0 0.25rem 0.25rem 0;
-}
-.key:hover::before {
-  background: var(--color-holo);
-}
-.key:active::before {
-  width: 0.15rem;
-}
-/* she lies on the top edge: 68.5% of the image is above it, paws and tail
-   hang below */
-.peanut {
-  position: absolute;
-  top: calc(13rem * -0.685);
-  right: 1.75rem;
-  z-index: 1;
-  cursor: var(--cursor-link);
-}
-.peanut img {
-  width: auto;
-  height: 13rem;
-}
-.peanut .body {
-  clip-path: polygon(0 0, 100% 0, 100% 70%, 80% 70%, 80% 100%, 0 100%);
-  transform-origin: 50% 68.5%;
-  animation: breathe 4.5s ease-in-out infinite;
-}
-.peanut .tail {
-  position: absolute;
-  inset: 0;
-  clip-path: polygon(83% 69%, 88% 64.5%, 100% 62%, 100% 100%, 70% 100%, 83% 80%);
-  transform-origin: 90% 67%;
-  animation: sway 6s ease-in-out infinite;
-}
-.peanut:hover .tail,
-.peanut:focus-visible .tail {
-  animation-duration: 1.4s;
-}
-@keyframes breathe {
-  50% {
-    transform: scaleY(1.018);
-  }
-}
-@keyframes sway {
-  0%,
-  45%,
-  100% {
-    transform: rotate(0);
-  }
-  60% {
-    transform: rotate(7deg);
-  }
-  80% {
-    transform: rotate(-3deg);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .peanut img {
-    animation: none !important;
-  }
-}
-.screen progress {
-  display: block;
-  width: calc(100% - 1.8rem);
-  height: 0.6rem;
-  margin: 1rem 0.9rem 0;
-  appearance: none;
-  border: 1px solid var(--color-holo);
-}
-.screen progress::-webkit-progress-bar {
-  background: #000;
-}
-.screen progress::-webkit-progress-value {
-  background: var(--color-holo);
-}
-.screen progress::-moz-progress-bar {
-  background: var(--color-holo);
 }

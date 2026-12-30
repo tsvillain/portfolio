@@ -1,0 +1,419 @@
+/* Everything here is additive: reduced motion gets none of it, and browsers
+   without scroll timelines keep the stacked panels and plain text. */
+:root {
+  --spring: linear(
+    0,
+    0.009,
+    0.035 2.1%,
+    0.141,
+    0.281 6.7%,
+    0.723 12.9%,
+    0.938 16.7%,
+    1.017,
+    1.077,
+    1.121,
+    1.149 24.3%,
+    1.159,
+    1.163,
+    1.161,
+    1.154 29.9%,
+    1.129 32.8%,
+    1.051 39.6%,
+    1.017 43.1%,
+    0.991,
+    0.977 51%,
+    0.974 53.8%,
+    0.975 57.1%,
+    0.997 69.8%,
+    1.003 76.9%,
+    1.004 83.8%,
+    1
+  );
+  --out: cubic-bezier(0.16, 1, 0.3, 1);
+  --in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --boot: 0s;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* first visit: the name boots, then you fly through it */
+  .booting {
+    --boot: 1.15s;
+  }
+  .booting .boot {
+    display: grid;
+    place-items: center;
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    pointer-events: none;
+    background: var(--color-stage);
+    animation: boot-bg 0.35s 1.15s linear both;
+  }
+  .boot span {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(7rem, 22vw, 18rem);
+    line-height: 1;
+    letter-spacing: -0.07em;
+    padding-inline: 0.1em;
+    color: var(--color-sprout);
+    transform-origin: 47% 62%;
+    animation:
+      boot-draw 0.75s var(--in-out) both,
+      boot-fly 0.6s 0.9s cubic-bezier(0.7, 0, 0.84, 0) forwards;
+  }
+
+  /* hero entrance. Entrances use translate/scale/opacity, the pointer uses
+     transform, and scroll moves the wrappers, so none of them fight. */
+  .letter > span {
+    animation: letter-up 0.9s calc(var(--boot) + var(--n) * 32ms) var(--out)
+      backwards;
+  }
+  .nameplate img {
+    animation: face-up 1.1s calc(var(--boot) + 0.1s) var(--out) backwards;
+    transition: transform 0.5s var(--out);
+  }
+  .letter {
+    transition: transform 0.35s var(--out);
+  }
+  .hero-facts,
+  .hero-foot > * {
+    animation: soft-up 0.8s calc(var(--boot) + 0.45s) var(--out) backwards;
+  }
+  .hero-foot > :last-child {
+    animation-delay: calc(var(--boot) + 0.55s);
+  }
+  .dock {
+    animation: soft-up 0.7s calc(var(--boot) + 0.6s) var(--out) backwards;
+  }
+  .dock li {
+    transform-origin: 50% 100%;
+    transition: transform 0.16s ease-out;
+  }
+  .dock li > a {
+    animation: pop-up 0.95s calc(var(--boot) + 0.7s + var(--n) * 70ms)
+      var(--spring) backwards;
+  }
+
+  /* rise into view; motion.tsx adds .js, .rise and .wait, so no script means nothing hides */
+  .rise {
+    --delay: calc(var(--order) * 70ms);
+    transition:
+      opacity 0.9s var(--delay) var(--out),
+      translate 0.9s var(--delay) var(--out),
+      clip-path 0.9s var(--delay) var(--out);
+  }
+  .js .rise.wait {
+    opacity: 0;
+    translate: 0 3.5rem;
+  }
+  h2.rise {
+    clip-path: inset(-20% -5% -25% -5%);
+  }
+  .js h2.rise.wait {
+    opacity: 1;
+    translate: 0 0.9em;
+    clip-path: inset(-20% -5% 100% -5%);
+  }
+
+  /* theme toggle */
+  ::view-transition-old(root) {
+    animation: none;
+  }
+  ::view-transition-new(root) {
+    animation: theme-wipe 0.65s var(--in-out);
+  }
+
+  @supports (animation-timeline: view()) {
+    .progress {
+      display: block;
+      position: fixed;
+      inset: 0 0 auto;
+      height: 3px;
+      z-index: 20;
+      background: var(--color-leaf);
+      transform-origin: 0 50%;
+      animation: grow-x linear both;
+      animation-timeline: scroll(root);
+    }
+    /* hero comes apart as it leaves */
+    .nameplate h1 {
+      animation: drift linear both;
+      --to: -3.5rem;
+      animation-timeline: scroll(root);
+      animation-range: 0 80svh;
+    }
+    .nameplate {
+      animation: sink linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 85svh;
+    }
+    .reel p {
+      --from: 0%;
+      --to: -14%;
+      animation: slide-x linear both;
+      animation-timeline: view();
+    }
+    .reel p + p {
+      --from: -14%;
+      --to: 0%;
+    }
+    @media (min-width: 768px) {
+      .timeline {
+        --x: calc((100% - var(--column-gap)) * 0.3548 + var(--column-gap) / 2);
+        position: relative;
+        view-timeline: --log;
+      }
+      .timeline::before {
+        content: "";
+        position: absolute;
+        inset-block: 0;
+        left: var(--x);
+        width: 2px;
+        background: var(--color-leaf);
+        transform-origin: 50% 0;
+        animation: grow-y linear both;
+        animation-timeline: --log;
+        animation-range: entry 45% exit 0%;
+      }
+    }
+
+    /* the deck: one pinned screen, each app opening as a circle from its icon */
+    @media (min-width: 1024px) and (min-height: 640px) {
+      .deck {
+        --icon-y: calc(50svh - 11.5rem);
+        /* one screen, plus --steps (page.tsx) screens of scrolling */
+        height: calc(100svh + var(--steps) * 105svh);
+        max-width: none;
+        padding: 0;
+        view-timeline: --deck;
+      }
+      .deck-pin {
+        display: block;
+        position: sticky;
+        top: 0;
+        height: 100svh;
+        overflow: clip;
+        animation: open-out linear both;
+        animation-timeline: --deck;
+        animation-range: entry 35% entry 100%;
+      }
+      .panel {
+        --p: calc(100% / var(--steps));
+        position: absolute;
+        inset: 0;
+        min-height: 0;
+        padding: 0 calc(var(--edge) + 5.5rem) 0 var(--edge);
+        border-radius: 0;
+        grid-template-columns: minmax(0, 0.58fr) minmax(0, 1fr);
+        align-items: start;
+      }
+      .panel-copy {
+        margin-top: var(--icon-y);
+      }
+      .panel-shot {
+        align-self: center;
+      }
+      .panel-shot img {
+        border-radius: 1rem;
+      }
+      .panel + .panel {
+        animation: iris linear both;
+        animation-timeline: --deck;
+        animation-range: contain calc((var(--i) - 0.72) * var(--p)) contain
+          calc((var(--i) - 0.08) * var(--p));
+      }
+      .panel + .panel .panel-copy > :not(.app-icon) {
+        animation: copy-in linear both;
+        animation-timeline: --deck;
+        animation-range: contain calc((var(--i) - 0.5) * var(--p)) contain
+          calc((var(--i) - 0.12) * var(--p));
+      }
+      .panel + .panel .panel-shot {
+        animation: shot-in linear both;
+        animation-timeline: --deck;
+        animation-range: contain calc((var(--i) - 0.55) * var(--p)) contain
+          calc(var(--i) * var(--p));
+      }
+      .permission {
+        animation: card-in linear both;
+        animation-timeline: --deck;
+        animation-range: contain calc((var(--i) - 0.2) * var(--p)) contain
+          calc((var(--i) + 0.06) * var(--p));
+      }
+      .panel:first-child .permission {
+        animation-range: entry 70% contain 1%;
+      }
+      .rail {
+        display: grid;
+        gap: 0.5rem;
+        position: absolute;
+        right: calc(var(--edge) - 0.5rem);
+        top: 50%;
+        translate: 0 -50%;
+        padding: 0.5rem;
+        border-radius: 1.3rem;
+        background: var(--color-stage);
+      }
+      .rail a {
+        border-radius: 0.85rem;
+        opacity: 0.5;
+        scale: 0.82;
+        transition:
+          opacity 0.25s,
+          scale 0.45s var(--spring);
+      }
+      .rail a:hover,
+      .rail a:focus-visible,
+      .rail a[aria-current] {
+        opacity: 1;
+      }
+      .rail a[aria-current] {
+        scale: 1;
+      }
+      .rail a:active {
+        scale: 0.76;
+      }
+      .rail :focus-visible {
+        outline-color: var(--color-sprout);
+      }
+      .rail .app-icon {
+        width: 2.75rem;
+        border-radius: 0.8rem;
+        font-size: 1.15rem;
+      }
+    }
+  }
+}
+
+@keyframes boot-bg {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+@keyframes boot-draw {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(-20% -20% -20% -20%);
+  }
+}
+@keyframes boot-fly {
+  to {
+    transform: scale(16);
+  }
+}
+@keyframes letter-up {
+  from {
+    opacity: 0;
+    translate: 0 0.55em;
+    rotate: 7deg;
+  }
+}
+@keyframes face-up {
+  from {
+    opacity: 0;
+    translate: 0 5rem;
+    scale: 0.92;
+  }
+}
+@keyframes soft-up {
+  from {
+    opacity: 0;
+    translate: 0 1.5rem;
+  }
+}
+@keyframes pop-up {
+  from {
+    opacity: 0;
+    translate: 0 5rem;
+    scale: 0.5;
+  }
+}
+@keyframes theme-wipe {
+  from {
+    clip-path: circle(0 at var(--wipe-x, 50%) var(--wipe-y, 0));
+  }
+  to {
+    clip-path: circle(150% at var(--wipe-x, 50%) var(--wipe-y, 0));
+  }
+}
+@keyframes grow-x {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes grow-y {
+  from {
+    transform: scaleY(0);
+  }
+}
+@keyframes drift {
+  to {
+    translate: 0 var(--to);
+  }
+}
+@keyframes sink {
+  20% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    translate: 0 3.5rem;
+  }
+}
+@keyframes slide-x {
+  from {
+    transform: translateX(var(--from));
+  }
+  to {
+    transform: translateX(var(--to));
+  }
+}
+@keyframes open-out {
+  from {
+    clip-path: inset(0 5% 0 5% round 2.5rem);
+  }
+  to {
+    clip-path: inset(0 0 0 0 round 0rem);
+  }
+}
+@keyframes iris {
+  from {
+    clip-path: circle(
+      0% at calc(var(--edge) + 2.25rem) calc(var(--icon-y) + 2.25rem)
+    );
+  }
+  to {
+    clip-path: circle(
+      145% at calc(var(--edge) + 2.25rem) calc(var(--icon-y) + 2.25rem)
+    );
+  }
+}
+@keyframes copy-in {
+  from {
+    opacity: 0;
+    translate: 0 2.5rem;
+  }
+}
+@keyframes shot-in {
+  from {
+    translate: 9rem 5rem;
+    rotate: 5deg;
+    scale: 0.9;
+  }
+}
+@keyframes card-in {
+  from {
+    opacity: 0;
+    translate: -1rem 2.5rem;
+    scale: 0.85;
+  }
+}
+@keyframes ink-in {
+  from {
+    opacity: 0.22;
+  }
+}

@@ -1,15 +1,18 @@
 import type { Metadata, Viewport } from "next";
-import { JetBrains_Mono, Roboto } from "next/font/google";
+import { Bricolage_Grotesque, Geist, Instrument_Serif } from "next/font/google";
 import "./globals.css";
 
-const roboto = Roboto({
+const bricolage = Bricolage_Grotesque({
   subsets: ["latin"],
-  axes: ["wdth"],
-  variable: "--font-roboto",
+  axes: ["opsz", "wdth"],
+  variable: "--font-bricolage",
 });
-const jetbrainsMono = JetBrains_Mono({
+const geist = Geist({ subsets: ["latin"], variable: "--font-geist" });
+const instrument = Instrument_Serif({
   subsets: ["latin"],
-  variable: "--font-jbmono",
+  weight: "400",
+  style: "italic",
+  variable: "--font-instrument",
 });
 
 export const metadata: Metadata = {
@@ -34,7 +37,10 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#e8ecee",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#e6eedb" },
+    { media: "(prefers-color-scheme: dark)", color: "#1a2417" },
+  ],
 };
 
 export default function RootLayout({
@@ -43,7 +49,21 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${roboto.variable} ${jetbrainsMono.variable}`}>
+    <html
+      lang="en"
+      className={`${bricolage.variable} ${geist.variable} ${instrument.variable}`}
+      suppressHydrationWarning
+    >
+      <head>
+        {/* before first paint: apply the saved theme (none saved means follow the
+            system), and play the boot intro once per visit, on the home page */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              'try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t;if(location.pathname==="/"&&!location.hash&&!sessionStorage.getItem("booted")&&!matchMedia("(prefers-reduced-motion: reduce)").matches){sessionStorage.setItem("booted","1");document.documentElement.classList.add("booting")}}catch(e){}',
+          }}
+        />
+      </head>
       <body>{children}</body>
     </html>
   );
