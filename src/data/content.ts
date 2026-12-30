@@ -101,7 +101,7 @@ export const projects = [
   {
     title: "Wallbay",
     description:
-      "Flutter wallpaper app with 114+ stars on GitHub and a Play Store release.",
+      "Flutter wallpaper app with 110+ stars on GitHub and a Play Store release.",
     link: "https://github.com/tsvillain/Wallbay",
   },
 ];
