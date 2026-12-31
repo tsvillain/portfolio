@@ -40,6 +40,8 @@
   --color-watchitbreak-accent: #faf8f3;
   --color-dryplate: #1d1b18;
   --color-dryplate-accent: #ffb020;
+  --color-hostcall: #1f4a3c;
+  --color-hostcall-accent: #f2b880;
   --color-panel-ink: #f5f3ee;
   --color-shade: rgb(10 16 9 / 0.22);
 }

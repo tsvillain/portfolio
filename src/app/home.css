@@ -287,6 +287,10 @@
     --tint: var(--color-dryplate);
     --tint-accent: var(--color-dryplate-accent);
   }
+  .tint-hostcall {
+    --tint: var(--color-hostcall);
+    --tint-accent: var(--color-hostcall-accent);
+  }
 
   /* the deck: stacked cards here, one pinned screen in motion.css */
   .deck {
@@ -670,7 +674,7 @@
       padding: 0.5rem;
     }
     .dock .app-icon {
-      width: clamp(2rem, 10.3vw, 3.5rem);
+      width: clamp(1.75rem, 9vw, 3.5rem);
       border-radius: 0.8rem;
       font-size: 1.2rem;
     }

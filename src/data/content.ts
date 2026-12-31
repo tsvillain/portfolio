@@ -93,6 +93,12 @@ export const projects = [
     link: "https://dryplate.dev/",
   },
   {
+    title: "HostCall",
+    description:
+      "Private video calls for up to 4 people, hosted from your own computer. A small Go server handles setup, then browsers connect directly over WebRTC. No accounts, no media server.",
+    link: "https://hostcall.tsvillain.com/",
+  },
+  {
     title: "NerdStats",
     description:
       "macOS menu bar system monitor: CPU, GPU, RAM, disk, network, battery, and temperatures in real time.",
@@ -246,6 +252,15 @@ export const apps: App[] = [
     href: "https://dryplate.dev/",
     what: "Free image tools that run in your browser.",
     permission: "None. Your files never leave your device.",
+  },
+  {
+    id: "hostcall",
+    name: "HostCall",
+    icon: "/apps/hostcall.svg",
+    shot: "/apps/hostcall.webp",
+    href: "https://hostcall.tsvillain.com/",
+    what: "Video calls for up to 4 people, hosted from your own computer. Guests just open a link.",
+    permission: "Camera and microphone. The link dies when the meeting does.",
   },
 ];
 
